@@ -1,0 +1,217 @@
+/* ==========================================================================
+   BASE STYLES & SWISS GRID FOUNDATION
+   Enforces zero shadow, zero blur, 0px shape (except rounded tags),
+   negative display tracking, 400 weight micro-labels, 120px macro-space.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-none);
+  text-shadow: var(--shadow-none);
+  letter-spacing: var(--tracking-none);
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body-md);
+  font-weight: 400;
+  line-height: var(--leading-body);
+  color: var(--ink-primary);
+  background-color: var(--surface-canvas);
+  letter-spacing: var(--tracking-none);
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+  border-radius: var(--radius-none);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: var(--tracking-none);
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-none);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Crisp accessible focus ring without shadow or radius */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* --- Typography Primitives --- */
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote {
+  margin: 0;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-display);
+}
+
+.text-hero {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 700;
+  line-height: var(--leading-hero);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-display-hero);
+}
+
+.text-display-lg {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  font-weight: 700;
+  line-height: var(--leading-display);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-display);
+}
+
+.text-display-md {
+  font-family: var(--font-display);
+  font-size: var(--text-display-md);
+  font-weight: 700;
+  line-height: 1.02;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-display);
+}
+
+.text-heading-sm {
+  font-family: var(--font-sans);
+  font-size: var(--text-heading-sm);
+  font-weight: 500;
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-none);
+}
+
+.text-body-lg {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-lg);
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.text-body-md {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-md);
+  line-height: var(--leading-body);
+  color: var(--ink-secondary);
+}
+
+.text-body-sm {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.text-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: 400;
+  line-height: var(--leading-tight);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-none);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-accent {
+  color: var(--accent-primary);
+}
+
+.text-muted {
+  color: var(--ink-muted);
+}
+
+/* --- Layout & Swiss Grid Utilities --- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--page-pad);
+}
+
+.band-canvas {
+  background-color: var(--surface-canvas);
+}
+
+.band-paper {
+  background-color: var(--surface-paper);
+}
+
+.band-tint {
+  background-color: var(--surface-tint);
+}
+
+.section-pad,
+.section-pad-lg {
+  padding-block: var(--space-macro);
+}
+
+.swiss-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+/* --- Accessibility & Reduced Motion --- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

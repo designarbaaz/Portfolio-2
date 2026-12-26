@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Styleguide — Md Arbaaz | Senior UX/UI Designer</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <style>
+    .hero-preview-stage {
+      background-color: var(--surface-canvas);
+      padding: clamp(24px, 5vw, 64px);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+    .hero-preview-stage__headline {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+    .rule-cell {
+      padding: var(--space-6);
+      background-color: var(--surface-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .space-scale-wrap {
+      background-color: var(--surface-paper);
+      padding: var(--space-8);
+      margin-bottom: var(--space-10);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    .space-row {
+      display: grid;
+      grid-template-columns: 160px 90px 1fr;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-3) var(--space-4);
+      background-color: var(--surface-canvas);
+    }
+    .space-bar {
+      height: 18px;
+      background-color: var(--accent-primary);
+    }
+    .grid-demo-col {
+      background-color: var(--surface-tint);
+      padding: var(--space-4) 0;
+      text-align: center;
+      font-size: var(--text-label);
+      font-weight: 400;
+      color: var(--ink-primary);
+    }
+    .sandbox-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+      padding-top: var(--space-4);
+    }
+    .text-input {
+      min-height: 40px;
+      padding: 0 var(--space-4);
+      border: 0;
+      background-color: var(--surface-paper);
+      color: var(--ink-primary);
+      font-size: var(--text-body-sm);
+      min-width: 260px;
+    }
+    .stepping-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+    .stepping-panel {
+      padding: var(--space-8);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-6);
+      min-height: 180px;
+    }
+    @media (max-width: 960px) {
+      .rule-grid,
+      .stepping-grid {
+        grid-template-columns: 1fr;
+      }
+      .space-row {
+        grid-template-columns: 120px 64px 1fr;
+      }
+      .swiss-grid--demo {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: var(--space-2);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Navigation Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="site-header__left">
+        <button type="button" class="copy-email-btn" data-copy-email="Designarbaaz@gmail.com" aria-label="Copy email address Designarbaaz@gmail.com">
+          <span>DESIGNARBAAZ@GMAIL.COM</span>
+          <span class="copy-email-btn__status">COPY</span>
+        </button>
+      </div>
+
+      <a href="index.html" class="site-header__brand" data-scribble-trigger>
+        <span>ARBAAZ</span>
+        <svg class="ghich-pichh" width="26" height="18" viewBox="0 0 36 24" aria-hidden="true">
+          <path pathLength="100" d="M2 16 C 8 3, 18 2, 16 14 C 14 23, 6 20, 11 10 C 17 1, 29 5, 25 16 C 22 22, 31 19, 34 9" />
+        </svg>
+      </a>
+
+      <nav class="site-header__nav" aria-label="Documentation Navigation">
+        <a href="styleguide.html" class="nav-link is-active">STYLEGUIDE</a>
+        <a href="design-system.html" class="nav-link">DESIGN SYSTEM</a>
+        <a href="Files/Md%20Arbaz%20-%20CV2026.pdf" class="nav-link" target="_blank" rel="noopener">CV PDF ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Overview -->
+    <section class="band-paper section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="eyebrow"><span class="eyebrow__num">01</span> STEP TWO — VISUAL FOUNDATION</span>
+            <h1 class="text-display-lg">PORTFOLIO <span class="text-accent">STYLEGUIDE</span></h1>
+          </div>
+          <div class="tag-group">
+            <span class="tag tag--accent">6+ YEARS UX/UI</span>
+            <span class="tag">LIGHT THEME ONLY</span>
+            <span class="tag">120PX MACRO-SPACE</span>
+          </div>
+        </div>
+
+        <p class="text-body-lg" style="max-width: 72ch; margin-bottom: var(--space-10);">
+          Visual grammar for Md Arbaaz's portfolio — combining borderless surface stepping with clean, effortless product
+          storytelling. Borders are removed 99% (kept only on border buttons and rounded tags), display headings use
+          negative tracking, and every section breathes with 120px macro-spacing.
+        </p>
+
+        <!-- Strict Rules Guardrail Matrix -->
+        <div class="rule-grid" role="list" aria-label="Strict project design rules">
+          <div class="rule-cell" role="listitem">
+            <span class="eyebrow"><span class="eyebrow__num">R1</span> BORDERS</span>
+            <strong class="text-heading-sm">99% Borderless</strong>
+            <span class="text-body-sm">Borders appear only on border buttons and rounded tags.</span>
+          </div>
+          <div class="rule-cell" role="listitem">
+            <span class="eyebrow"><span class="eyebrow__num">R2</span> TRACKING</span>
+            <strong class="text-heading-sm tabular">-0.04em Display</strong>
+            <span class="text-body-sm">Negative letter-spacing on Helvetica Neue display; 0 on UI &amp; body.</span>
+          </div>
+          <div class="rule-cell" role="listitem">
+            <span class="eyebrow"><span class="eyebrow__num">R3</span> SHAPE</span>
+            <strong class="text-heading-sm tabular">0px / Pill Tags</strong>
+            <span class="text-body-sm">Sharp 0px containers &amp; buttons; rounded pill tags only.</span>
+          </div>
+          <div class="rule-cell" role="listitem">
+            <span class="eyebrow"><span class="eyebrow__num">R4</span> EFFECTS</span>
+            <strong class="text-heading-sm">Zero Shadow &amp; Blur</strong>
+            <span class="text-body-sm">100% opaque flat layers separated by color and space.</span>
+          </div>
+          <div class="rule-cell" role="listitem">
+            <span class="eyebrow"><span class="eyebrow__num">R5</span> MACRO-SPACE</span>
+            <strong class="text-heading-sm tabular">120px Rhythm</strong>
+            <span class="text-body-sm">Light surfaces (#DEDEDE, #FFFFFF, #E4DED2) with 120px bands.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Color System -->
+    <section id="colors" class="band-canvas section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="eyebrow"><span class="eyebrow__num">02</span> COLOR SYSTEM</span>
+            <h2 class="text-display-lg">SURFACES, INK &amp; ACCENTS</h2>
+          </div>
+          <span class="text-label text-muted">CLICK ANY SWATCH TO COPY ITS HEX TOKEN</span>
+        </div>
+
+        <!-- Surfaces -->
+        <h3 class="text-label text-muted" style="margin-bottom: var(--space-3);">SURFACES &amp; SPOTLIGHT BAND</h3>
+        <div class="swatch-grid" style="margin-bottom: var(--space-10);">
+          <article class="swatch-card">
+            <div class="swatch-card__color" style="background-color: #DEDEDE;">
+              <span class="tag">CANVAS</span>
+              <button type="button" class="swatch-card__copy" data-copy-hex="#DEDEDE">#DEDEDE</button>
+            </div>
+            <div class="swatch-card__meta">
+              <strong class="text-body-sm">Cool Stone Canvas</strong>
+              <code class="text-body-sm text-muted">--surface-canvas</code>
+              <span class="text-body-sm">Default page backdrop for Hero &amp; Work.</span>
+            </div>
+          </article>
+
+          <article class="swatch-card swatch-card--paper">
+            <div class="swatch-card__color" style="background-color: #FFFFFF;">
+              <span class="tag">PAPER</span>
+              <button type="button" class="swatch-card__copy" data-copy-hex="#FFFFFF">#FFFFFF</button>
+            </div>
+            <div class="swatch-card__meta">
+              <strong class="text-body-sm">Crisp Paper White</strong>
+              <code class="text-body-sm text-muted">--surface-paper</code>
+              <span class="text-body-sm">Cards, About sheet, Footer, interactive rows.</span>
+            </div>
+          </article>
+
+          <article class="swatch-card">
+            <div class="swatch-card__color" style="background-color: #E3E3DF;">
+              <span class="tag">MUTED</span>
+              <button type="button" class="swatch-card__copy" data-copy-hex="#E3E3DF">#E3E3DF</button>
+            </div>
+            <div class="swatch-card__meta">
+              <strong class="text-body-sm">Muted Stone Frame</strong>
+              <code class="text-body-sm text-muted">--surface-muted</code>
+              <span class="text-body-sm">Media stage wells, photo frames, hover fills.</span>
+            </div>
+          </article>
+
+          <article class="swatch-card">
+            <div class="swatch-card__color" style="background-color: #E4DED2;">
+              <span class="tag tag--accent">SPOTLIGHT</span>
+              <button type="button" class="swatch-card__copy" data-copy-hex="#E4DED2">#E4DED2</button>
+            </div>
+            <div class="swatch-card__meta">
+              <strong class="text-body-sm">Warm Sand Spotlight</strong>
+              <code class="text-body-sm text-muted">--surface-tint</code>
+              <span class="text-body-sm">Colored section band for Recommendations &amp; Motion.</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Brand Accents -->
+        <h3 class="text-label text-muted" style="margin-bottom: var(--space-3);">BRAND ACCENTS &amp; DOODLE SPOT COLOR</h3>
+        <div class="swatch-grid" style="margin-bottom: var(--space-10);">
+          <article class="swatch-card">
+            <div class="swatch-card__color" style="background-color: #0B3DFF;">
+              <span class="tag">PRIMARY</span>
+              <button type="button" class="swatch-card__copy" data-copy-hex="#0B3DFF">#0B3DFF</button>
+            </div>
+            <div class="swatch-card__meta">
+              <strong class="text-body-sm">Electric Cobalt Blue</strong>
+              <code class="text-body-sm text-muted">--accent-primary</code>
+              <span class="text-body-sm">Hero "DESIGN,", primary CTAs, active indicators.</span>
+            </div>
+          </article>
+
+          <article class="swatch-card">
+            <div class="swatch-card__color" style="background-color: #072CC4;">
+              <span class="tag">HOVER</span>
+              <button type="button" class="swatch-card__copy" data-copy-hex="#072CC4">#072CC4</button>
+            </div>
+            <div class="swatch-card__meta">
+              <strong class="text-body-sm">Deep Cobalt Hover</strong>
+              <code class="text-body-sm text-muted">--accent-primary-hover</code>
+              <span class="text-body-sm">Crisp button hover state without shadows.</span>
+            </div>
+          </article>
+
+          <article class="swatch-card">
+            <div class="swatch-card__color" style="background-color: #D6E2FF;">
+              <span class="tag">WASH</span>
+              <button type="button" class="swatch-card__copy" data-copy-hex="#D6E2FF">#D6E2FF</button>
+            </div>
+            <div class="swatch-card__meta">
+              <strong class="text-body-sm">Cobalt Soft Wash</strong>
+              <code class="text-body-sm text-muted">--accent-primary-soft</code>
+              <span class="text-body-sm">Active rounded tags and subtle highlight fills.</span>
+            </div>
+          </article>
+
+          <article class="swatch-card">
+            <div class="swatch-card__color" style="background-color: #F5B700;">
+              <span class="tag tag--doodle">DOODLE ONLY</span>
+              <button type="button" class="swatch-card__copy" data-copy-hex="#F5B700">#F5B700</button>
+            </div>
+            <div class="swatch-card__meta">
+              <strong class="text-body-sm">Warm Signal Amber</strong>
+              <code class="text-body-sm text-muted">--accent-doodle</code>
+              <span class="text-body-sm">Reserved strictly for contrast in About/Footer doodles.</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Ink & Tag Borders -->
+        <h3 class="text-label text-muted" style="margin-bottom: var(--space-3);">INK HIERARCHY &amp; BUTTON / TAG BORDERS</h3>
+        <div class="swatch-grid" style="margin-bottom: var(--space-10);">
+          <article class="swatch-card">
+            <div class="swatch-card__color" style="background-color: #111111;">
+              <span class="tag">INK 100</span>
+              <button type="button" class="swatch-card__copy" data-copy-hex="#111111">#111111</button>
+            </div>
+            <div class="swatch-card__meta">
+              <strong class="text-body-sm">Deep Ink Black</strong>
+              <code class="text-body-sm text-muted">--ink-primary / --border-strong</code>
+              <span class="text-body-sm">Headings, border buttons, doodle linework.</span>
+            </div>
+          </article>
+
+          <article class="swatch-card">
+            <div class="swatch-card__color" style="background-color: #434340;">
+              <span class="tag">INK 70</span>
+              <button type="button" class="swatch-card__copy" data-copy-hex="#434340">#434340</button>
+            </div>
+            <div class="swatch-card__meta">
+              <strong class="text-body-sm">Charcoal Slate</strong>
+              <code class="text-body-sm text-muted">--ink-secondary</code>
+              <span class="text-body-sm">Body copy &amp; narrative paragraphs (AA/AAA safe).</span>
+            </div>
+          </article>
+
+          <article class="swatch-card">
+            <div class="swatch-card__color" style="background-color: #676762;">
+              <span class="tag">INK 50</span>
+              <button type="button" class="swatch-card__copy" data-copy-hex="#676762">#676762</button>
+            </div>
+            <div class="swatch-card__meta">
+              <strong class="text-body-sm">Ash Metadata</strong>
+              <code class="text-body-sm text-muted">--ink-muted</code>
+              <span class="text-body-sm">Section indices, timelines, micro labels (400 wt).</span>
+            </div>
+          </article>
+
+          <article class="swatch-card">
+            <div class="swatch-card__color" style="background-color: #D4D4CE;">
+              <span class="tag">TAG BORDER</span>
+              <button type="button" class="swatch-card__copy" data-copy-hex="#D4D4CE">#D4D4CE</button>
+            </div>
+            <div class="swatch-card__meta">
+              <strong class="text-body-sm">Muted Stroke</strong>
+              <code class="text-body-sm text-muted">--border-hairline</code>
+              <span class="text-body-sm">Used strictly on rounded tags &amp; ghost buttons.</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Visual Separation Demonstration -->
+        <h3 class="text-label text-muted" style="margin-bottom: var(--space-3);">BORDERLESS VISUAL SEPARATION (SURFACE STEPPING)</h3>
+        <div class="stepping-grid">
+          <div class="stepping-panel" style="background-color: var(--surface-muted);">
+            <span class="eyebrow"><span class="eyebrow__num">STEP 01</span> MUTED STAGE WELL</span>
+            <div>
+              <strong class="text-heading-sm">Muted Stone (#E3E3DF)</strong>
+              <p class="text-body-sm">Anchors photo slots and visual preview wells without outlines.</p>
+            </div>
+          </div>
+          <div class="stepping-panel" style="background-color: var(--surface-paper);">
+            <span class="eyebrow"><span class="eyebrow__num">STEP 02</span> CARDS &amp; ABOUT SHEET</span>
+            <div>
+              <strong class="text-heading-sm">Crisp Paper (#FFFFFF)</strong>
+              <p class="text-body-sm">Separates cleanly against Cool Stone using tone &amp; 120px air.</p>
+            </div>
+          </div>
+          <div class="stepping-panel" style="background-color: var(--surface-tint);">
+            <span class="eyebrow"><span class="eyebrow__num">STEP 03</span> SPOTLIGHT BAND</span>
+            <div>
+              <strong class="text-heading-sm">Warm Sand (#E4DED2)</strong>
+              <p class="text-body-sm">Honors "Coloured background" for Recommendations &amp; Motion.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Typography Specimen -->
+    <section id="typography" class="band-paper section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="eyebrow"><span class="eyebrow__num">03</span> TYPOGRAPHY SYSTEM</span>
+            <h2 class="text-display-lg">NEGATIVE DISPLAY TRACKING</h2>
+          </div>
+          <div class="tag-group">
+            <span class="tag tag--ink">SINGLE FONT: HELVETICA NEUE</span>
+            <span class="tag">DISPLAY: 700 BOLD</span>
+            <span class="tag tag--accent">MICRO LABEL: 400 WT</span>
+          </div>
+        </div>
+
+        <!-- Locked Hero Preview + Interactive Tester -->
+        <div class="hero-preview-stage" style="margin-bottom: var(--space-10);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-4);">
+            <span class="eyebrow"><span class="eyebrow__num">LIVE HERO SPECIMEN</span> FIRST FOLD LOCK</span>
+            <span class="tag">SENIOR UX/UI DESIGNER • 6+ YEARS</span>
+          </div>
+
+          <div class="hero-preview-stage__headline">
+            <div class="text-hero text-accent" id="type-sandbox-one">DESIGN,</div>
+            <div class="text-hero scribble-wrap" data-scribble-trigger>
+              <span id="type-sandbox-two">SIMPLIFIED</span>
+              <svg id="hero-ghich-pichh" class="ghich-pichh" width="64" height="40" viewBox="0 0 64 40" style="margin-left: 8px; vertical-align: baseline;" aria-hidden="true">
+                <path pathLength="100" d="M4 28 C 14 4, 30 4, 24 24 C 19 38, 8 31, 18 14 C 28 -1, 46 6, 40 24 C 35 36, 52 32, 60 12" />
+              </svg>
+            </div>
+          </div>
+
+          <p class="text-body-lg" style="max-width: 58ch;">
+            Senior UX/UI Designer with 6+ years of experience at Repindia (Saket, Delhi), turning complex product logic into effortless user experiences.
+          </p>
+
+          <div class="sandbox-bar">
+            <label for="type-sandbox-input" class="text-label">TEST 2-WORD HEADLINE:</label>
+            <input id="type-sandbox-input" class="text-input" type="text" value="DESIGN, SIMPLIFIED" maxlength="32" placeholder="Type two words...">
+            <button type="button" class="btn btn--secondary btn--sm" data-replay-scribble="hero-ghich-pichh">Replay Scribble ↻</button>
+          </div>
+        </div>
+
+        <!-- Complete Type Scale Table -->
+        <div class="type-stack">
+          <div class="type-row">
+            <div>
+              <span class="text-label text-accent">DISPLAY XL / HERO</span>
+              <div class="text-body-sm text-muted tabular">Helvetica Neue 700 • clamp(56px, 9.5vw, 128px) • LH 0.92 • LS -0.04em</div>
+            </div>
+            <div class="text-hero" style="font-size: clamp(3rem, 6vw, 4.75rem);">SIMPLIFIED</div>
+          </div>
+
+          <div class="type-row">
+            <div>
+              <span class="text-label text-accent">DISPLAY LG / SECTION</span>
+              <div class="text-body-sm text-muted tabular">Helvetica Neue 700 • clamp(40px, 5vw, 68px) • LH 0.98 • LS -0.03em</div>
+            </div>
+            <div class="text-display-lg">SELECTED WORK</div>
+          </div>
+
+          <div class="type-row">
+            <div>
+              <span class="text-label text-accent">DISPLAY MD / CASE TITLE</span>
+              <div class="text-body-sm text-muted tabular">Helvetica Neue 700 • clamp(26px, 2.75vw, 38px) • LH 1.02 • LS -0.03em</div>
+            </div>
+            <div class="text-display-md">KAJARIA CERAMICS DIGITAL SHOWROOM</div>
+          </div>
+
+          <div class="type-row">
+            <div>
+              <span class="text-label">HEADING SM / UI SUBHEAD</span>
+              <div class="text-body-sm text-muted tabular">Helvetica Neue 500 • 20px • LH 1.25 • LS 0</div>
+            </div>
+            <div class="text-heading-sm">Bridging physical retail discovery with AR room visualization</div>
+          </div>
+
+          <div class="type-row">
+            <div>
+              <span class="text-label">BODY LG / LEAD COPY</span>
+              <div class="text-body-sm text-muted tabular">Helvetica Neue 400 • 18px • LH 1.55 • LS 0</div>
+            </div>
+            <div class="text-body-lg">Designing human-centered digital products across e-commerce, healthcare, and SaaS platforms.</div>
+          </div>
+
+          <div class="type-row">
+            <div>
+              <span class="text-label">BODY MD / DEFAULT</span>
+              <div class="text-body-sm text-muted tabular">Helvetica Neue 400 • 16px • LH 1.6 • LS 0</div>
+            </div>
+            <div class="text-body-md">Led a ground-up UX redesign with an advanced discovery engine and map-based locator, dropping bounce rate by 30%.</div>
+          </div>
+
+          <div class="type-row">
+            <div>
+              <span class="text-label">MICRO LABEL / TABULAR</span>
+              <div class="text-body-sm text-muted tabular">Helvetica Neue 400 • 12px • Uppercase • LS 0</div>
+            </div>
+            <div class="eyebrow"><span class="eyebrow__num">01 / 03</span> KAJARIA • E-COMMERCE &amp; AR • -30% BOUNCE RATE</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Spacing & Swiss Grid -->
+    <section id="spacing" class="band-canvas section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="eyebrow"><span class="eyebrow__num">04</span> SPACING &amp; SWISS GRID</span>
+            <h2 class="text-display-lg">4PX SCALE TO 120PX MACRO-SPACE</h2>
+          </div>
+          <span class="tag">SECTION MACRO-SPACE: 120PX • GUTTER: 24PX</span>
+        </div>
+
+        <div class="space-scale-wrap">
+          <div class="space-row">
+            <code class="text-body-sm">--space-2</code>
+            <span class="text-body-sm tabular text-muted">8px</span>
+            <div class="space-bar" style="width: 8px;"></div>
+          </div>
+          <div class="space-row">
+            <code class="text-body-sm">--space-4</code>
+            <span class="text-body-sm tabular text-muted">16px</span>
+            <div class="space-bar" style="width: 16px;"></div>
+          </div>
+          <div class="space-row">
+            <code class="text-body-sm">--space-6</code>
+            <span class="text-body-sm tabular text-muted">24px</span>
+            <div class="space-bar" style="width: 24px;"></div>
+          </div>
+          <div class="space-row">
+            <code class="text-body-sm">--space-8</code>
+            <span class="text-body-sm tabular text-muted">32px</span>
+            <div class="space-bar" style="width: 32px;"></div>
+          </div>
+          <div class="space-row">
+            <code class="text-body-sm">--space-12</code>
+            <span class="text-body-sm tabular text-muted">48px</span>
+            <div class="space-bar" style="width: 48px;"></div>
+          </div>
+          <div class="space-row">
+            <code class="text-body-sm">--space-16</code>
+            <span class="text-body-sm tabular text-muted">64px</span>
+            <div class="space-bar" style="width: 64px;"></div>
+          </div>
+          <div class="space-row">
+            <code class="text-body-sm">--space-20</code>
+            <span class="text-body-sm tabular text-muted">80px</span>
+            <div class="space-bar" style="width: 80px;"></div>
+          </div>
+          <div class="space-row">
+            <code class="text-body-sm">--space-24</code>
+            <span class="text-body-sm tabular text-muted">96px</span>
+            <div class="space-bar" style="width: 96px;"></div>
+          </div>
+          <div class="space-row">
+            <code class="text-body-sm">--space-macro</code>
+            <span class="text-body-sm tabular text-accent">120px</span>
+            <div class="space-bar" style="width: 120px;"></div>
+          </div>
+        </div>
+
+        <h3 class="text-label text-muted" style="margin-bottom: var(--space-3);">12-COLUMN SWISS GRID ANATOMY</h3>
+        <div class="swiss-grid swiss-grid--demo">
+          <div class="grid-demo-col">01</div>
+          <div class="grid-demo-col">02</div>
+          <div class="grid-demo-col">03</div>
+          <div class="grid-demo-col">04</div>
+          <div class="grid-demo-col">05</div>
+          <div class="grid-demo-col">06</div>
+          <div class="grid-demo-col">07</div>
+          <div class="grid-demo-col">08</div>
+          <div class="grid-demo-col">09</div>
+          <div class="grid-demo-col">10</div>
+          <div class="grid-demo-col">11</div>
+          <div class="grid-demo-col">12</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Motion & Doodle Contrast Philosophy -->
+    <section id="motion" class="band-tint section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="eyebrow"><span class="eyebrow__num">05</span> MOTION &amp; PERSONALITY</span>
+            <h2 class="text-display-lg">CRISP INTERACTION &amp; DOODLES</h2>
+          </div>
+          <span class="tag tag--doodle">RESTRAINED CONTRAST ONLY</span>
+        </div>
+
+        <div class="metric-strip" style="margin-bottom: var(--space-8);">
+          <div class="metric-cell">
+            <div class="metric-cell__value">160MS</div>
+            <div class="metric-cell__label">Micro Hover / Button Snap</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-cell__value">320MS</div>
+            <div class="metric-cell__label">Case Study Kinetic Reveal</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-cell__value">900MS</div>
+            <div class="metric-cell__label">"Ghich-Pichh" SVG Draw</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-cell__value metric-cell__value--accent">0.22, 1, 0.36, 1</div>
+            <div class="metric-cell__label">Crisp Decisive Ease Curve</div>
+          </div>
+        </div>
+
+        <p class="text-body-md" style="max-width: 72ch; color: var(--ink-primary);">
+          Motion honors the Johny Vino benchmark through responsive functional feedback — List/Gallery switches,
+          hover-linked case previews, and arrow transitions — without decorative bloat. Line-art doodles appear
+          strictly in About and Footer using #111111 stroke and #F5B700 spot accents for human contrast.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Step Progression Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <div>
+          <span class="eyebrow"><span class="eyebrow__num">NEXT STEP</span> MINI DESIGN SYSTEM</span>
+          <h2 class="text-display-md" style="margin-top: var(--space-2);">EXPLORE COMPONENTS &amp; GUIDELINES</h2>
+        </div>
+        <div class="site-footer__actions">
+          <a href="design-system.html" class="btn btn--primary btn--lg">OPEN MINI DESIGN SYSTEM <span class="btn__arrow">→</span></a>
+          <a href="Files/Md%20Arbaz%20-%20CV2026.pdf" class="btn btn--secondary btn--lg" target="_blank" rel="noopener">VIEW CV PDF ↗</a>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>STYLEGUIDE SPEC • MD ARBAAZ PORTFOLIO</span>
+        <span>99% BORDERLESS • NEGATIVE DISPLAY TRACKING • ROUNDED TAGS • 120PX MACRO-SPACE</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="ds-toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="scripts/design-system.js"></script>
+</body>
+</html>

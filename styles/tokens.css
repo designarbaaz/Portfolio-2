@@ -1,0 +1,100 @@
+/* ==========================================================================
+   ARBAAZ PORTFOLIO — DESIGN TOKENS (STYLEGUIDE FOUNDATION)
+   Refined Rules:
+   1. Zero drop-shadow / box-shadow / text-shadow
+   2. Borders removed 99% — kept ONLY on border buttons and tags
+   3. Negative letter-spacing for Display texts; 0 tracking for UI & body
+   4. Zero border-radius (0px) everywhere EXCEPT rounded pill tags
+   5. Zero backdrop-filter / blur / glass effects; Light theme only
+   6. Section macro-space: 120px
+   ========================================================================== */
+
+:root {
+  /* --- Surfaces (Light Theme Stepping) --- */
+  --surface-canvas: #dedede;        /* Cool Neutral Stone backdrop */
+  --surface-paper: #ffffff;         /* Crisp White sheets & cards */
+  --surface-muted: #e3e3df;         /* Structural inset & hover stone */
+  --surface-tint: #e4ded2;          /* Warm Sand spotlight band */
+
+  /* --- Ink & Typography Colors --- */
+  --ink-primary: #111111;           /* Deep Ink Black (headings, primary text) */
+  --ink-secondary: #434340;         /* Charcoal Slate (body copy) */
+  --ink-muted: #676762;             /* Ash Gray (eyebrows, dates, metadata) */
+  --ink-on-accent: #ffffff;         /* Pure White on Electric Cobalt / Ink */
+
+  /* --- Brand & Spot Accents --- */
+  --accent-primary: #0b3dff;        /* Electric Cobalt Blue (primary CTA & hero) */
+  --accent-primary-hover: #072cc4;  /* Deep Cobalt (hover / active state) */
+  --accent-primary-soft: #d6e2ff;   /* Cobalt Wash (active tag / indicator) */
+  --accent-doodle: #f5b700;         /* Warm Signal Amber (strictly for doodle contrast) */
+
+  /* --- Button & Tag Borders Only --- */
+  --border-hairline: #d4d4ce;       /* Tag & ghost-button border */
+  --border-strong: #111111;         /* Secondary-button & strong tag border */
+  --border-tint: #cec5b4;           /* Subtle tag border on Warm Sand */
+
+  /* --- Status Colors (Accessible Light-Mode Utility) --- */
+  --status-success: #0d7a47;
+  --status-success-bg: #e7f6ee;
+  --status-danger: #c62828;
+  --status-danger-bg: #fdecec;
+
+  /* --- Typography Families (Single Font System: Helvetica Neue) --- */
+  --font-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /* --- Typography Scale --- */
+  --text-hero: clamp(3.5rem, 9.5vw, 8rem);           /* 56px -> 128px */
+  --text-display-lg: clamp(2.5rem, 5vw, 4.25rem);    /* 40px -> 68px */
+  --text-display-md: clamp(1.65rem, 2.75vw, 2.35rem); /* 26px -> 38px */
+  --text-heading-sm: 1.25rem;                        /* 20px */
+  --text-body-lg: 1.125rem;                          /* 18px */
+  --text-body-md: 1rem;                              /* 16px */
+  --text-body-sm: 0.875rem;                          /* 14px */
+  --text-label: 0.75rem;                             /* 12px */
+
+  /* --- Tracking (Negative on Display, 0 elsewhere) --- */
+  --tracking-display-hero: -0.04em;
+  --tracking-display: -0.03em;
+  --tracking-none: 0;
+
+  /* --- Line Heights --- */
+  --leading-hero: 0.92;
+  --leading-display: 0.98;
+  --leading-snug: 1.25;
+  --leading-body: 1.6;
+  --leading-tight: 1.2;
+
+  /* --- Spacing Scale (4px Base Unit -> 120px Macro-Space) --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-30: 120px;
+  --space-macro: 120px;
+
+  /* --- Layout Grid --- */
+  --container-max: 1320px;
+  --gutter: 24px;
+  --page-pad: clamp(16px, 4vw, 48px);
+
+  /* --- Shape & Restraint Tokens --- */
+  --radius-none: 0px;
+  --radius-tag: 999px;              /* Rounded corners reserved strictly for tags */
+  --shadow-none: none;
+  --blur-none: none;
+
+  /* --- Motion Tokens (Crisp & Tactile) --- */
+  --ease-crisp: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 320ms;
+  --duration-draw: 900ms;
+}

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Md Arbaaz — Senior UX/UI Designer</title>
+  <meta name="description" content="Senior UX/UI Designer with 6+ years of experience designing effortless, user-first digital products across e-commerce, healthcare, SaaS, and government.">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/portfolio.css">
+  <script src="scripts/design-system.js" defer></script>
+</head>
+<body>
+
+  <!-- Top Navigation: Email (no copy badge) | ARBAAZ (hidden at top, docks on scroll) | Links -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="site-header__left">
+        <button type="button" class="copy-email-btn" data-copy-email="Designarbaaz@gmail.com" aria-label="Copy email address Designarbaaz@gmail.com">
+          <span>DESIGNARBAAZ@GMAIL.COM</span>
+        </button>
+      </div>
+
+      <a href="#top" id="header-arbaaz" class="site-header__brand is-hidden-top" aria-hidden="true">
+        <span>ARBAAZ</span>
+      </a>
+
+      <nav class="site-header__nav" aria-label="Primary Portfolio Navigation">
+        <a href="#about" class="nav-link">ABOUT ME</a>
+        <a href="#statement-showcase" class="nav-link">WORK</a>
+        <a href="#contact" class="nav-link">CONTACT ME</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. First Fold: Compact Intro Up Top + Monumental ARBAAZ Billboard at Bottom -->
+    <section class="hero-fold" aria-label="Introduction">
+      <div class="container hero-fold__upper">
+        <div class="hero-fold__headline">
+          <h1 class="hero-fold__title">
+            <span class="text-accent" style="display: block;">DESIGN,</span>
+            <span style="display: block;">SIMPLIFIED</span>
+          </h1>
+        </div>
+
+        <p class="text-body-md hero-fold__subtitle">
+          Senior UX/UI Designer crafting effortless, human-centered digital experiences that turn complex business logic into high-converting products.
+        </p>
+
+        <div class="hero-fold__actions">
+          <a href="#statement-showcase" class="btn btn--primary btn--hero-cta">
+            <span>VIEW CASE STUDIES</span>
+            <img src="assets/io/light_bottom.svg" width="18" height="18" alt="" aria-hidden="true" class="io-icon io-icon--hero io-icon--down">
+          </a>
+        </div>
+      </div>
+
+      <div id="hero-stage" class="hero-stage">
+        <div class="hero-scribble hero-scribble--one" aria-hidden="true">
+          <video src="assets/scribble.mp4" autoplay loop muted playsinline preload="auto"></video>
+        </div>
+        <div class="hero-scribble hero-scribble--two" aria-hidden="true">
+          <video src="assets/scribble.mp4" autoplay loop muted playsinline preload="auto"></video>
+        </div>
+        <div class="hero-scribble hero-scribble--three" aria-hidden="true">
+          <video src="assets/scribble.mp4" autoplay loop muted playsinline preload="auto"></video>
+        </div>
+        <div class="hero-art">
+          <video
+            src="assets/art-1.mp4"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+            aria-label="Hand-drawn line art character waving hello">
+          </video>
+        </div>
+        <span id="hero-arbaaz" class="hero-wordmark" aria-label="ARBAAZ"><span class="hero-wordmark__inner" aria-hidden="true"><span class="hero-char" style="--char-i: 0;">A</span><span class="hero-char" style="--char-i: 1;">R</span><span class="hero-char" style="--char-i: 2;">B</span><span class="hero-char" style="--char-i: 3;">A</span><span class="hero-char" style="--char-i: 4;">A</span><span class="hero-char" style="--char-i: 5;">Z</span></span></span>
+      </div>
+    </section>
+
+    <!-- 2. Pinned Kinetic Statement -> Kajaria Video Reveal (8-col, native ratio, zero text) -->
+    <section id="statement-showcase" class="band-canvas statement-showcase" aria-label="Design Philosophy and Featured Case Study Reveal">
+      <div class="statement-pin">
+        <div id="statement" class="statement-section">
+          <div class="statement-scribble statement-scribble--left" aria-hidden="true">
+            <video src="assets/scribble.mp4" autoplay loop muted playsinline preload="auto"></video>
+          </div>
+          <div class="statement-scribble statement-scribble--right" aria-hidden="true">
+            <video src="assets/scribble.mp4" autoplay loop muted playsinline preload="auto"></video>
+          </div>
+          <div class="container statement-wrap">
+            <h2 id="statement-kinetic" class="statement-text is-playing" aria-label="Good Design, Made Easy">
+              <span class="statement-line" aria-hidden="true">
+                <span class="st-word st-word--1">Good</span>
+                <span class="st-mark st-mark--1">
+                  <svg viewBox="0 0 60 44" focusable="false" aria-hidden="true">
+                    <rect class="st-shape st-shape--left st-shape--accent" x="2" y="9" width="26" height="26"/>
+                    <circle class="st-shape st-shape--right st-shape--ink" cx="44" cy="22" r="13"/>
+                  </svg>
+                </span>
+                <span class="st-word st-word--2">Design,</span>
+              </span>
+              <span class="statement-line" aria-hidden="true">
+                <span class="st-word st-word--3">Made</span>
+                <span class="st-mark st-mark--2">
+                  <svg viewBox="0 0 60 44" focusable="false" aria-hidden="true">
+                    <polygon class="st-shape st-shape--left st-shape--ink" points="2,35 16,9 30,35"/>
+                    <circle class="st-shape st-shape--right st-shape--accent" cx="45" cy="22" r="13"/>
+                  </svg>
+                </span>
+                <span class="st-word st-word--4">Easy</span>
+              </span>
+            </h2>
+          </div>
+        </div>
+
+        <!-- Card 01 -->
+        <div id="kajaria-reveal" class="kajaria-reveal is-active" data-deck-card="0">
+          <div class="container swiss-grid">
+            <div class="kajaria-reveal__frame">
+              <div class="kajaria-reveal__intro">
+                <h2 class="kajaria-reveal__eyebrow">Featured Projects</h2>
+                <p class="kajaria-reveal__subtext">Designed with intent. Crafted with clarity.</p>
+              </div>
+              <a href="#statement-showcase" class="kajaria-reveal__link" data-case-pending="Kajaria Ceramics">
+                <div class="kajaria-reveal__media">
+                  <video
+                    src="Files/Kajaria/thumbnail-final-2.mp4"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    preload="auto"
+                    aria-label="Kajaria Ceramics case study preview video">
+                  </video>
+                </div>
+                <div class="kajaria-reveal__head">
+                  <h3 class="kajaria-reveal__title">Redesigning Kajaria: From a Confusing 6,000+ SKU Catalogue to Effortless Spatial Discovery</h3>
+                  <img src="assets/io/dark_right.svg" width="24" height="24" alt="" aria-hidden="true" class="io-icon kajaria-reveal__arrow">
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 02 (Dummy Repeat — Replace before go-live) -->
+        <div class="kajaria-reveal" data-deck-card="1">
+          <div class="container swiss-grid">
+            <div class="kajaria-reveal__frame">
+              <a href="#statement-showcase" class="kajaria-reveal__link" data-case-pending="Kajaria Ceramics (Dummy 02)">
+                <div class="kajaria-reveal__media">
+                  <video
+                    src="Files/Kajaria/thumbnail-final-2.mp4"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    preload="metadata"
+                    aria-label="Case study preview video placeholder 2">
+                  </video>
+                </div>
+                <div class="kajaria-reveal__head">
+                  <h3 class="kajaria-reveal__title">Redesigning Kajaria: From a Confusing 6,000+ SKU Catalogue to Effortless Spatial Discovery</h3>
+                  <img src="assets/io/dark_right.svg" width="24" height="24" alt="" aria-hidden="true" class="io-icon kajaria-reveal__arrow">
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 03 (Dummy Repeat — Replace before go-live) -->
+        <div class="kajaria-reveal" data-deck-card="2">
+          <div class="container swiss-grid">
+            <div class="kajaria-reveal__frame">
+              <a href="#statement-showcase" class="kajaria-reveal__link" data-case-pending="Kajaria Ceramics (Dummy 03)">
+                <div class="kajaria-reveal__media">
+                  <video
+                    src="Files/Kajaria/thumbnail-final-2.mp4"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    preload="metadata"
+                    aria-label="Case study preview video placeholder 3">
+                  </video>
+                </div>
+                <div class="kajaria-reveal__head">
+                  <h3 class="kajaria-reveal__title">Redesigning Kajaria: From a Confusing 6,000+ SKU Catalogue to Effortless Spatial Discovery</h3>
+                  <img src="assets/io/dark_right.svg" width="24" height="24" alt="" aria-hidden="true" class="io-icon kajaria-reveal__arrow">
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. About Me (Pinned Scroll-Scrubbed Statement + Metrics) -->
+    <section id="about" class="band-canvas about-track">
+      <div class="about-pin">
+        <div class="about-scribble about-scribble--top" aria-hidden="true">
+          <video src="assets/scribble.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        </div>
+        <div class="about-scribble about-scribble--bottom" aria-hidden="true">
+          <video src="assets/scribble.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        </div>
+        <div class="container about-stack">
+          <div class="about-side__meta">
+            <span class="eyebrow">ABOUT ME</span>
+            <p class="about-side__role">Senior UX/UI Designer · Repindia</p>
+          </div>
+
+          <h2 id="about-statement" class="about-statement">I’m Arbaaz, a UX designer shaping digital products that feel simple, useful, and measurable — from early research to polished product systems.</h2>
+
+          <p class="about-bio">
+            With 6+ years of experience designing enterprise platforms, I align complex business goals with
+            high-converting user journeys. My focus is measurable impact from accessible, inclusive UI to UX audits
+            that boost retention by 25%.
+          </p>
+
+          <div class="about-stats">
+            <div class="about-stat">
+              <div class="about-stat__num">40+</div>
+              <div class="about-stat__label"><strong>Enterprise-Scale</strong> Projects</div>
+            </div>
+            <div class="about-stat">
+              <div class="about-stat__num">20+</div>
+              <div class="about-stat__label"><strong>Market-Leading</strong> Brands</div>
+            </div>
+            <div class="about-stat">
+              <div class="about-stat__num">1k+</div>
+              <div class="about-stat__label"><strong>Design Iterations</strong> Survived</div>
+            </div>
+            <div class="about-stat">
+              <div class="about-stat__num">6+</div>
+              <div class="about-stat__label"><strong>Years Digital</strong> Experiences</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 4. Full-Viewport Poster Footer (Freshman.tv Layout & Micro-Interactions) -->
+  <footer id="contact" class="poster-footer">
+    <div class="poster-footer__wrap">
+      <div class="poster-footer__main">
+        <!-- Eyebrow -->
+        <div class="poster-footer__head">
+          <span class="poster-footer__eyebrow">CONTACT ME</span>
+        </div>
+
+        <!-- Monumental Center Headline -->
+        <h2 class="poster-footer__wordmark">LET'S BUILD<br>EFFORTLESS UX</h2>
+
+        <!-- Description Copy -->
+        <div class="poster-footer__copy">
+          <p class="poster-footer__desc">
+            Always up for a good conversation — whether it's a sharp product idea, a tricky UX puzzle, or just trading design notes.
+          </p>
+        </div>
+
+        <!-- Draggable Lightweight Physics CTA Pills -->
+        <div id="pill-arena" class="pill-arena" aria-label="Interactive links — drag and toss or click to open">
+          <a href="https://www.linkedin.com/in/designarbaaz/" class="footer-pill" data-pill draggable="false" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.behance.net/Designarbaaz" class="footer-pill" data-pill draggable="false" target="_blank" rel="noopener">Behance</a>
+          <button type="button" class="footer-pill" data-pill data-copy-email="Designarbaaz@gmail.com">Email</button>
+          <a href="Files/Md%20Arbaz%20-%20CV2026.pdf" class="footer-pill" data-pill draggable="false" target="_blank" rel="noopener">Download CV</a>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="poster-footer__bottom poster-footer__bottom--simple">
+        <div class="poster-bottom__center">
+          <span>© 2026</span>
+          <span>Md Arbaaz · New Delhi, India</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="ds-toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

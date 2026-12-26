@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Design System — Md Arbaaz | Senior UX/UI Designer</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <style>
+    .component-panel {
+      background-color: var(--surface-paper);
+      padding: var(--space-8);
+    }
+    .state-grid {
+      display: grid;
+      grid-template-columns: 160px repeat(4, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+    .state-cell {
+      padding: var(--space-4);
+      background-color: var(--surface-paper);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--space-3);
+    }
+    .state-cell--head {
+      background-color: var(--surface-muted);
+      font-size: var(--text-label);
+      font-weight: 400;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .radius-proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+    .radius-proof-cell {
+      padding: var(--space-6);
+      background-color: var(--surface-canvas);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-5);
+    }
+    .radius-box {
+      width: 68px;
+      height: 68px;
+      background-color: var(--surface-tint);
+      display: grid;
+      place-items: center;
+      font-size: var(--text-label);
+      font-weight: 400;
+      color: var(--ink-primary);
+    }
+    .radius-box--pill {
+      width: auto;
+      min-width: 96px;
+      height: 44px;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-tag);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface-paper);
+      align-self: flex-start;
+    }
+    .template-blueprint {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+    .template-step {
+      padding: var(--space-6);
+      background-color: var(--surface-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .wire-bar {
+      height: 8px;
+      background-color: var(--surface-muted);
+    }
+    .wire-bar--ink {
+      background-color: var(--ink-primary);
+    }
+    .wire-bar--accent {
+      background-color: var(--accent-primary);
+    }
+    @media (max-width: 960px) {
+      .state-grid,
+      .radius-proof-grid,
+      .template-blueprint {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Navigation Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="site-header__left">
+        <button type="button" class="copy-email-btn" data-copy-email="Designarbaaz@gmail.com" aria-label="Copy email address Designarbaaz@gmail.com">
+          <span>DESIGNARBAAZ@GMAIL.COM</span>
+          <span class="copy-email-btn__status">COPY</span>
+        </button>
+      </div>
+
+      <a href="index.html" class="site-header__brand" data-scribble-trigger>
+        <span>ARBAAZ</span>
+        <svg class="ghich-pichh" width="26" height="18" viewBox="0 0 36 24" aria-hidden="true">
+          <path pathLength="100" d="M2 16 C 8 3, 18 2, 16 14 C 14 23, 6 20, 11 10 C 17 1, 29 5, 25 16 C 22 22, 31 19, 34 9" />
+        </svg>
+      </a>
+
+      <nav class="site-header__nav" aria-label="Documentation Navigation">
+        <a href="styleguide.html" class="nav-link">STYLEGUIDE</a>
+        <a href="design-system.html" class="nav-link is-active">DESIGN SYSTEM</a>
+        <a href="Files/Md%20Arbaz%20-%20CV2026.pdf" class="nav-link" target="_blank" rel="noopener">CV PDF ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Overview -->
+    <section class="band-paper section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="eyebrow"><span class="eyebrow__num">02</span> STEP THREE — COMPONENT ARCHITECTURE</span>
+            <h1 class="text-display-lg">MINI <span class="text-accent">DESIGN SYSTEM</span></h1>
+          </div>
+          <div class="tag-group">
+            <span class="tag tag--ink">VANILLA HTML / CSS / JS</span>
+            <span class="tag tag--accent">ROUNDED TAGS</span>
+            <span class="tag">99% BORDERLESS</span>
+          </div>
+        </div>
+
+        <p class="text-body-lg" style="max-width: 72ch;">
+          Modular UI primitives and layout patterns derived directly from the Styleguide. Borders are reserved strictly
+          for border buttons and rounded pill tags, while surface stepping and 120px macro-space separate every section.
+        </p>
+      </div>
+    </section>
+
+    <!-- 01. Buttons & Controls -->
+    <section id="buttons" class="band-canvas section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="eyebrow"><span class="eyebrow__num">01</span> BUTTONS &amp; INTERACTIVE CONTROLS</span>
+            <h2 class="text-display-lg">ACTIONS &amp; STATES</h2>
+          </div>
+          <span class="tag">BORDER BUTTONS + 0PX RADIUS</span>
+        </div>
+
+        <div class="state-grid" style="margin-bottom: var(--space-8);">
+          <div class="state-cell state-cell--head">VARIANT</div>
+          <div class="state-cell state-cell--head">DEFAULT</div>
+          <div class="state-cell state-cell--head">HOVER</div>
+          <div class="state-cell state-cell--head">ACTIVE / PRESSED</div>
+          <div class="state-cell state-cell--head">DISABLED</div>
+
+          <div class="state-cell"><span class="text-label">PRIMARY COBALT</span></div>
+          <div class="state-cell"><button type="button" class="btn btn--primary">VIEW CASE STUDIES <span class="btn__arrow">→</span></button></div>
+          <div class="state-cell"><button type="button" class="btn btn--primary is-hover">VIEW CASE STUDIES <span class="btn__arrow">→</span></button></div>
+          <div class="state-cell"><button type="button" class="btn btn--primary is-active">VIEW CASE STUDIES <span class="btn__arrow">→</span></button></div>
+          <div class="state-cell"><button type="button" class="btn btn--primary" disabled>VIEW CASE STUDIES</button></div>
+
+          <div class="state-cell"><span class="text-label">SECONDARY BORDER</span></div>
+          <div class="state-cell"><button type="button" class="btn btn--secondary">DOWNLOAD CV ↗</button></div>
+          <div class="state-cell"><button type="button" class="btn btn--secondary is-hover">DOWNLOAD CV ↗</button></div>
+          <div class="state-cell"><button type="button" class="btn btn--secondary is-hover">DOWNLOAD CV ↗</button></div>
+          <div class="state-cell"><button type="button" class="btn btn--secondary" disabled>DOWNLOAD CV</button></div>
+
+          <div class="state-cell"><span class="text-label">GHOST BORDER</span></div>
+          <div class="state-cell"><button type="button" class="btn btn--ghost">COPY EMAIL</button></div>
+          <div class="state-cell"><button type="button" class="btn btn--ghost is-hover">COPY EMAIL</button></div>
+          <div class="state-cell"><button type="button" class="btn btn--ghost is-hover">COPY EMAIL</button></div>
+          <div class="state-cell"><button type="button" class="btn btn--ghost" disabled>COPY EMAIL</button></div>
+        </div>
+
+        <div class="component-panel" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6);">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4);">
+            <span class="text-label text-muted">SIZES:</span>
+            <button type="button" class="btn btn--primary btn--sm">SMALL (36PX)</button>
+            <button type="button" class="btn btn--primary">MEDIUM (44PX)</button>
+            <button type="button" class="btn btn--primary btn--lg">LARGE CTA (52PX)</button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6);">
+            <a href="#showcase" class="inline-link">INLINE TEXT LINK <span class="btn__arrow">→</span></a>
+            <div class="segmented" role="group" aria-label="Sample Segmented Switch">
+              <button type="button" class="segmented__btn is-active">GALLERY</button>
+              <button type="button" class="segmented__btn">LIST</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Radius, Borders & Tracking Tokens -->
+    <section id="radius" class="band-paper section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="eyebrow"><span class="eyebrow__num">02</span> GEOMETRY, BORDERS &amp; TRACKING</span>
+            <h2 class="text-display-lg">SHAPE &amp; RESTRAINT SPEC</h2>
+          </div>
+          <span class="tag tag--ink">ZERO SHADOW • ZERO BLUR</span>
+        </div>
+
+        <div class="radius-proof-grid">
+          <div class="radius-proof-cell">
+            <div class="radius-box">0PX</div>
+            <div>
+              <strong class="text-heading-sm">--radius-none: 0px</strong>
+              <p class="text-body-sm">Applied to buttons, cards, inputs, thumbnails, and layout blocks.</p>
+            </div>
+          </div>
+          <div class="radius-proof-cell">
+            <div class="radius-box radius-box--pill">999PX TAG</div>
+            <div>
+              <strong class="text-heading-sm">--radius-tag: 999px</strong>
+              <p class="text-body-sm">Rounded corners + 1px borders reserved exclusively for tags.</p>
+            </div>
+          </div>
+          <div class="radius-proof-cell">
+            <div class="radius-box" style="background-color: var(--surface-paper);">-0.04</div>
+            <div>
+              <strong class="text-heading-sm">Negative Display Tracking</strong>
+              <p class="text-body-sm">Helvetica Neue display sizes use -0.04em / -0.03em; UI &amp; micro-labels use 0.</p>
+            </div>
+          </div>
+          <div class="radius-proof-cell">
+            <div class="radius-box" style="background-color: var(--surface-paper);">99%</div>
+            <div>
+              <strong class="text-heading-sm">Borderless Surfaces</strong>
+              <p class="text-body-sm">Separated by Cool Stone, Crisp White, Warm Sand (#E4DED2), and 120px space.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Rounded Tags & KPI Metrics -->
+    <section id="tags" class="band-canvas section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="eyebrow"><span class="eyebrow__num">03</span> ROUNDED TAGS &amp; IMPACT CELLS</span>
+            <h2 class="text-display-lg">TAGS &amp; KPI STRIP</h2>
+          </div>
+        </div>
+
+        <div class="component-panel" style="margin-bottom: var(--space-8); display: flex; flex-direction: column; gap: var(--space-6);">
+          <div>
+            <span class="text-label text-muted" style="display: block; margin-bottom: var(--space-3);">TOOLS &amp; CAPABILITIES (CV STACK)</span>
+            <div class="tag-group">
+              <span class="tag tag--ink">Figma</span>
+              <span class="tag tag--accent">Framer</span>
+              <span class="tag">Adobe XD</span>
+              <span class="tag">Sketch</span>
+              <span class="tag">After Effects</span>
+              <span class="tag">Illustrator</span>
+              <span class="tag">HTML5 &amp; CSS3</span>
+              <span class="tag">UX Audits &amp; WCAG</span>
+            </div>
+          </div>
+          <div>
+            <span class="text-label text-muted" style="display: block; margin-bottom: var(--space-3);">INDUSTRIES SERVED</span>
+            <div class="tag-group">
+              <span class="tag">E-Commerce</span>
+              <span class="tag">Healthcare</span>
+              <span class="tag">PropTech / Communities</span>
+              <span class="tag">Government</span>
+              <span class="tag">Real Estate</span>
+              <span class="tag">Gaming</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="metric-strip">
+          <div class="metric-cell">
+            <div class="metric-cell__value metric-cell__value--accent">6+ YRS</div>
+            <div class="metric-cell__label">UX/UI Experience (Repindia)</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-cell__value">-30%</div>
+            <div class="metric-cell__label">Kajaria Bounce Rate Drop</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-cell__value">2 MIN</div>
+            <div class="metric-cell__label">Kajaria Avg Session Time</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-cell__value">+25%</div>
+            <div class="metric-cell__label">User Retention via UX Audits</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Interactive Case Study Showcase (Gallery / List Toggle) -->
+    <section id="showcase" class="band-paper section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="eyebrow"><span class="eyebrow__num">04</span> INTERACTIVE CASE STUDY SHOWCASE</span>
+            <h2 class="text-display-lg">SELECTED <span class="text-accent">WORK (03)</span></h2>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: var(--space-3);">
+            <span class="text-label text-muted">VIEW:</span>
+            <div class="segmented" role="group" aria-label="Case study view mode">
+              <button type="button" class="segmented__btn is-active" data-view-mode="gallery" aria-pressed="true">GALLERY</button>
+              <button type="button" class="segmented__btn" data-view-mode="list" aria-pressed="false">LIST</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GALLERY MODE: Staggered Kinetic Cards (Borderless) -->
+        <div id="showcase-gallery" class="case-gallery">
+          <!-- 01 Kajaria (Featured 12-Col Split) -->
+          <article class="case-card case-card--featured">
+            <div class="case-card__media">
+              <div class="case-card__visual">
+                <div class="case-card__wireframe">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span class="tag tag--accent">AR TRY-IN-ROOM</span>
+                    <span class="text-label text-muted tabular">01 / SHOWROOM</span>
+                  </div>
+                  <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-3); flex: 1; align-items: stretch;">
+                    <div style="background: var(--surface-canvas); padding: var(--space-3); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-2);">
+                      <div class="wire-bar wire-bar--accent" style="width: 48%;"></div>
+                      <div style="background: var(--surface-tint); flex: 1; min-height: 52px; padding: var(--space-2); display: grid; place-items: center; text-align: center; font-size: var(--text-label); font-weight: 400; color: var(--ink-primary);">AR STAGE</div>
+                      <div class="wire-bar wire-bar--ink" style="width: 70%;"></div>
+                    </div>
+                    <div style="background: var(--surface-canvas); padding: var(--space-3); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-2);">
+                      <div class="wire-bar wire-bar--ink" style="width: 80%;"></div>
+                      <div class="wire-bar" style="width: 100%;"></div>
+                      <div class="wire-bar" style="width: 60%;"></div>
+                      <span class="tag" style="align-self: flex-start;">MAP</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="case-card__body">
+              <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+                <div class="case-card__top">
+                  <span class="eyebrow"><span class="eyebrow__num">01</span> DIGITAL SHOWROOM • RETAIL UX</span>
+                  <span class="tag tag--accent">-30% BOUNCE</span>
+                </div>
+                <h3 class="text-display-md">KAJARIA CERAMICS</h3>
+                <p class="text-body-md">
+                  Ground-up UX redesign bridging digital tile discovery with physical stores via an advanced discovery
+                  engine, AR "Try in Room" preview, and map-based dealer locator.
+                </p>
+                <div class="tag-group">
+                  <span class="tag">Discovery Engine</span>
+                  <span class="tag">AR Visualization</span>
+                  <span class="tag">Store Locator</span>
+                </div>
+              </div>
+              <div class="case-card__foot">
+                <span class="text-label tabular text-muted">AVG SESSION: 2 MIN+</span>
+                <a href="#template-anatomy" class="inline-link">CASE STUDY TEMPLATE <span class="btn__arrow">→</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 Fermax -->
+          <article class="case-card">
+            <div class="case-card__media">
+              <div class="case-card__visual">
+                <div class="case-card__wireframe">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span class="tag tag--ink">COMMUNITY SAAS</span>
+                    <span class="text-label text-muted tabular">02 / PROPTECH</span>
+                  </div>
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); flex: 1;">
+                    <div style="background: var(--surface-canvas); padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2);">
+                      <div class="wire-bar wire-bar--ink" style="width: 65%;"></div>
+                      <div class="wire-bar" style="width: 100%;"></div>
+                      <div class="wire-bar wire-bar--accent" style="width: 45%;"></div>
+                    </div>
+                    <div style="background: var(--surface-tint); padding: var(--space-3); display: flex; flex-direction: column; justify-content: space-between;">
+                      <span class="text-label">AMENITIES</span>
+                      <div class="wire-bar wire-bar--ink" style="width: 85%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="case-card__body">
+              <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+                <div class="case-card__top">
+                  <span class="eyebrow"><span class="eyebrow__num">02</span> PROPTECH • SAAS PLATFORM</span>
+                  <span class="tag">ASIA REGION</span>
+                </div>
+                <h3 class="text-display-md">FERMAX COMMUNITIES</h3>
+                <p class="text-body-md">
+                  Replaced manual society workflows with a unified property &amp; community platform for notices,
+                  complaint resolution, and amenity bookings.
+                </p>
+              </div>
+              <div class="case-card__foot">
+                <span class="text-label text-muted">WORKFLOW AUTOMATION</span>
+                <a href="#template-anatomy" class="inline-link">VIEW STRUCTURE <span class="btn__arrow">→</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 Hero EcoMed -->
+          <article class="case-card">
+            <div class="case-card__media">
+              <div class="case-card__visual">
+                <div class="case-card__wireframe">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span class="tag">HEALTHCARE E-COMM</span>
+                    <span class="text-label text-muted tabular">03 / MEDTECH</span>
+                  </div>
+                  <div style="display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-3); flex: 1;">
+                    <div style="background: var(--surface-canvas); padding: var(--space-3); display: flex; justify-content: space-between; align-items: center;">
+                      <div class="wire-bar wire-bar--ink" style="width: 55%;"></div>
+                      <span class="tag tag--accent">AUTH VERIFIED</span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2);">
+                      <div style="height: 44px; background: var(--surface-canvas);"></div>
+                      <div style="height: 44px; background: var(--surface-canvas);"></div>
+                      <div style="height: 44px; background: var(--surface-canvas);"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="case-card__body">
+              <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+                <div class="case-card__top">
+                  <span class="eyebrow"><span class="eyebrow__num">03</span> HEALTHCARE • E-COMMERCE</span>
+                  <span class="tag">END-TO-END IA</span>
+                </div>
+                <h3 class="text-display-md">HERO ECOMED</h3>
+                <p class="text-body-md">
+                  Re-architected the medical equipment buying journey, elevating brand trust and integrating seamless
+                  product authentication into checkout.
+                </p>
+              </div>
+              <div class="case-card__foot">
+                <span class="text-label text-muted">SITE ARCHITECTURE</span>
+                <a href="#template-anatomy" class="inline-link">VIEW STRUCTURE <span class="btn__arrow">→</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- LIST MODE: Borderless Index Rows + Kinetic Preview -->
+        <div id="showcase-list" class="case-list-shell" hidden>
+          <div class="case-list" role="listbox" aria-label="Curated Case Studies">
+            <button type="button" class="case-row is-active" data-case-row
+              data-index="01 / 03"
+              data-title="KAJARIA CERAMICS"
+              data-domain="RETAIL DIGITAL SHOWROOM • AR &amp; DISCOVERY"
+              data-summary="Ground-up UX redesign bridging digital discovery with physical showrooms via AR room preview and map locator."
+              data-metric="-30%"
+              data-metric-label="BOUNCE RATE REDUCTION">
+              <span class="case-row__num">01</span>
+              <span class="text-heading-sm">Kajaria Ceramics</span>
+              <span class="case-row__industry text-body-sm text-muted">Digital Showroom / AR</span>
+              <span class="case-row__cta">-30% BOUNCE →</span>
+            </button>
+
+            <button type="button" class="case-row" data-case-row
+              data-index="02 / 03"
+              data-title="FERMAX COMMUNITIES"
+              data-domain="PROPTECH SAAS • WORKFLOW PLATFORM"
+              data-summary="Unified property management &amp; resident experience replacing manual notices, complaints, and amenity bookings."
+              data-metric="100%"
+              data-metric-label="DIGITAL WORKFLOW CONSOLIDATION">
+              <span class="case-row__num">02</span>
+              <span class="text-heading-sm">Fermax Communities</span>
+              <span class="case-row__industry text-body-sm text-muted">Property SaaS Platform</span>
+              <span class="case-row__cta">SAAS UX →</span>
+            </button>
+
+            <button type="button" class="case-row" data-case-row
+              data-index="03 / 03"
+              data-title="HERO ECOMED"
+              data-domain="HEALTHCARE EQUIPMENT • E-COMMERCE"
+              data-summary="Streamlined end-to-end medical equipment browsing architecture paired with seamless product authentication."
+              data-metric="E2E"
+              data-metric-label="AUTH + IA REDESIGN">
+              <span class="case-row__num">03</span>
+              <span class="text-heading-sm">Hero EcoMed</span>
+              <span class="case-row__industry text-body-sm text-muted">Healthcare e-Comm</span>
+              <span class="case-row__cta">E-COMM IA →</span>
+            </button>
+          </div>
+
+          <aside class="case-row__preview" aria-live="polite">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="eyebrow"><span class="eyebrow__num" id="preview-index">01 / 03</span> LIVE PREVIEW</span>
+              <span class="tag tag--accent">KINETIC PANEL</span>
+            </div>
+            <div class="case-row__preview-stage">
+              <div>
+                <div class="text-label text-muted" id="preview-domain">RETAIL DIGITAL SHOWROOM • AR &amp; DISCOVERY</div>
+                <h3 class="text-display-md" id="preview-title" style="margin-top: var(--space-2);">KAJARIA CERAMICS</h3>
+                <p class="text-body-sm" id="preview-summary" style="margin-top: var(--space-3);">
+                  Ground-up UX redesign bridging digital discovery with physical showrooms via AR room preview and map locator.
+                </p>
+              </div>
+              <div style="padding-top: var(--space-4); display: flex; justify-content: space-between; align-items: baseline;">
+                <div>
+                  <span class="font-display text-accent" id="preview-metric" style="font-size: 2rem; line-height: 1;">-30%</span>
+                  <div class="text-label text-muted" id="preview-metric-label">BOUNCE RATE REDUCTION</div>
+                </div>
+                <a href="#template-anatomy" class="inline-link">OPEN TEMPLATE <span class="btn__arrow">→</span></a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. About Me Strip Pattern + Doodles -->
+    <section id="about-pattern" class="band-canvas section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="eyebrow"><span class="eyebrow__num">05</span> ABOUT PATTERN &amp; CONTRAST DOODLES</span>
+            <h2 class="text-display-lg">NARRATIVE + PHOTO STRIP</h2>
+          </div>
+          <span class="tag tag--doodle">DOODLES ONLY IN ABOUT &amp; FOOTER</span>
+        </div>
+
+        <div class="about-pattern">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-6);">
+            <div class="about-pattern__narrative">
+              <span class="eyebrow"><span class="eyebrow__num">ABOUT ME</span> SENIOR UX/UI DESIGNER</span>
+              <p class="text-body-lg" style="margin-top: var(--space-3); color: var(--ink-primary);">
+                I'm Md Arbaaz — a Senior UX/UI Designer with 6+ years of experience, currently building user-centric,
+                high-converting products at Repindia in Saket, New Delhi. I turn ambiguous business constraints into
+                effortless, accessible interfaces.
+              </p>
+            </div>
+
+            <!-- Contrast Doodle 01 (Laptop + Coffee in Black Ink + Warm Signal Amber) -->
+            <div class="doodle-card" style="background-color: var(--surface-canvas); padding: var(--space-5); max-width: 210px;">
+              <svg class="doodle-art" viewBox="0 0 180 120" aria-label="Minimal designer at laptop doodle">
+                <polygon points="48,74 108,74 114,96 42,96" fill="#F5B700"/>
+                <rect x="128" y="72" width="18" height="22" fill="#F5B700"/>
+                <path d="M24 96 L158 96" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M46 96 L52 60 L108 60 L102 96" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/>
+                <circle cx="80" cy="40" r="13" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+                <path d="M68 38 C74 30, 86 30, 92 38" fill="none" stroke="#111111" stroke-width="2.5"/>
+                <path d="M56 64 C56 54, 102 54, 102 64" fill="none" stroke="#111111" stroke-width="2.5"/>
+                <rect x="128" y="72" width="18" height="22" fill="none" stroke="#111111" stroke-width="2.5"/>
+                <path d="M146 77 C153 77, 153 87, 146 87" fill="none" stroke="#111111" stroke-width="2.5"/>
+                <path d="M134 64 C132 58, 138 56, 136 50" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span class="text-label text-muted">CONTRAST DOODLE 01</span>
+            </div>
+          </div>
+
+          <div class="photo-strip">
+            <div class="photo-slot">
+              <span class="tag tag--ink" style="align-self: flex-start;">01 / TREKKING</span>
+              <span class="text-body-sm text-muted">Photo slot (4:3, 0px corners): Mountain / outdoor exploration</span>
+            </div>
+            <div class="photo-slot">
+              <span class="tag tag--ink" style="align-self: flex-start;">02 / PARTY &amp; TEAM</span>
+              <span class="text-body-sm text-muted">Photo slot (4:3, 0px corners): Candid culture &amp; collaboration</span>
+            </div>
+            <div class="photo-slot">
+              <span class="tag tag--ink" style="align-self: flex-start;">03 / ADVENTURE</span>
+              <span class="text-body-sm text-muted">Photo slot (4:3, 0px corners): Off-screen energy &amp; travel</span>
+            </div>
+          </div>
+
+          <div class="tag-group">
+            <span class="tag tag--ink">6+ YEARS</span>
+            <span class="tag">FIGMA</span>
+            <span class="tag">FRAMER</span>
+            <span class="tag">ADOBE XD</span>
+            <span class="tag">AFTER EFFECTS</span>
+            <span class="tag">HTML5 / CSS3</span>
+            <span class="tag tag--accent">E-COMMERCE</span>
+            <span class="tag tag--accent">HEALTHCARE</span>
+            <span class="tag tag--accent">SAAS</span>
+            <span class="tag tag--accent">GOVT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Asymmetric Recommendations Pattern (Warm Sand #E4DED2 Spotlight Band) -->
+    <section id="recommendations-pattern" class="band-tint section-pad">
+      <div class="container">
+        <div class="testimonials-split">
+          <div>
+            <span class="eyebrow"><span class="eyebrow__num">06</span> SPOTLIGHT BAND (#E4DED2)</span>
+            <h2 class="text-display-lg" style="margin-top: var(--space-2);">WHAT PEOPLE <span class="text-accent">SAY</span></h2>
+            <p class="text-body-md" style="margin-top: var(--space-4); max-width: 34ch; color: var(--ink-primary);">
+              Asymmetric 2-column split inside our Warm Sand surface band. Crisp white quote blocks float cleanly without
+              borders or shadows.
+            </p>
+          </div>
+
+          <div class="quote-stack">
+            <article class="quote-row">
+              <p class="quote-row__text">
+                "Arbaaz has a rare ability to untangle messy enterprise user flows and ship crisp, dev-ready interfaces without losing sight of business goals."
+              </p>
+              <div class="quote-row__author">
+                <span>[SAMPLE] DESIGN LEAD / MANAGER — REPINDIA</span>
+                <span class="tag">LEADERSHIP</span>
+              </div>
+            </article>
+
+            <article class="quote-row">
+              <p class="quote-row__text">
+                "Collaborating with Arbaaz feels effortless. His UX audits immediately caught friction points that boosted both retention and handoff speed."
+              </p>
+              <div class="quote-row__author">
+                <span>[SAMPLE] FRONT-END ENGINEER — CO-WORKER</span>
+                <span class="tag">ENGINEERING</span>
+              </div>
+            </article>
+
+            <article class="quote-row">
+              <p class="quote-row__text">
+                "He understood our users' taste within the first discovery sprint and turned complex product catalogs into a seamless buying journey."
+              </p>
+              <div class="quote-row__author">
+                <span>[SAMPLE] PRODUCT FOUNDER — FREELANCE CLIENT</span>
+                <span class="tag">CLIENT</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. Case Study Template Blueprint & Animated Scribble -->
+    <section id="template-anatomy" class="band-paper section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="eyebrow"><span class="eyebrow__num">07</span> SHARED CASE STUDY TEMPLATE ANATOMY</span>
+            <h2 class="text-display-lg">CASE STUDY BLUEPRINT</h2>
+          </div>
+          <span class="tag">FOR /WORK/KAJARIA, FERMAX, HERO-ECOMED</span>
+        </div>
+
+        <div class="template-blueprint" style="margin-bottom: var(--space-10);">
+          <div class="template-step">
+            <span class="eyebrow"><span class="eyebrow__num">BLOCK 01</span> PROJECT HERO</span>
+            <strong class="text-heading-sm">Title + KPI Bar</strong>
+            <span class="text-body-sm">Helvetica Neue Bold project title, client, role, timeline, and 3-cell impact strip.</span>
+          </div>
+          <div class="template-step">
+            <span class="eyebrow"><span class="eyebrow__num">BLOCK 02</span> THE PROBLEM</span>
+            <strong class="text-heading-sm">Context &amp; Friction</strong>
+            <span class="text-body-sm">2-column split: business goal vs. UX audit findings &amp; constraints.</span>
+          </div>
+          <div class="template-step">
+            <span class="eyebrow"><span class="eyebrow__num">BLOCK 03</span> THE SOLUTION</span>
+            <strong class="text-heading-sm">IA, Flows &amp; UI Stages</strong>
+            <span class="text-body-sm">Sharp 0px full-width visual showcases with concise design rationale.</span>
+          </div>
+          <div class="template-step">
+            <span class="eyebrow"><span class="eyebrow__num">BLOCK 04</span> OUTCOME &amp; NEXT</span>
+            <strong class="text-heading-sm">Results + Next Case</strong>
+            <span class="text-body-sm">Measurable impact + direct bottom switcher to next curated project.</span>
+          </div>
+        </div>
+
+        <!-- Doodle 02 + Animated Ghich-Pichh Playground -->
+        <div class="do-dont-grid">
+          <div class="doodle-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="eyebrow"><span class="eyebrow__num">DOODLE 02</span> FOOTER CONTRAST</span>
+              <span class="tag tag--doodle">INK + AMBER</span>
+            </div>
+            <svg class="doodle-art" viewBox="0 0 180 120" aria-label="Minimal sketching and adventure doodle">
+              <circle cx="122" cy="40" r="18" fill="#F5B700"/>
+              <path d="M24 92 L78 44 L112 76 L132 56 L156 92 Z" fill="none" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M62 58 L78 65 L92 57" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M20 92 L160 92" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span class="text-body-sm">Use strictly for human warmth in Footer &amp; About without crowding UI cards.</span>
+          </div>
+
+          <div class="doodle-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="eyebrow"><span class="eyebrow__num">MOTION</span> ANIMATED GHICH-PICHH</span>
+              <button type="button" class="btn btn--secondary btn--sm" data-replay-scribble="ds-ghich-pichh">REPLAY ↻</button>
+            </div>
+            <div style="padding-block: var(--space-4); display: flex; align-items: center; gap: var(--space-4);" data-scribble-trigger>
+              <span class="text-display-md">CREATIVE</span>
+              <svg id="ds-ghich-pichh" class="ghich-pichh" width="84" height="52" viewBox="0 0 64 40" aria-hidden="true">
+                <path pathLength="100" d="M4 28 C 14 4, 30 4, 24 24 C 19 38, 8 31, 18 14 C 28 -1, 46 6, 40 24 C 35 36, 52 32, 60 12" />
+              </svg>
+            </div>
+            <span class="text-body-sm">Hover or click to draw via CSS stroke-dashoffset (900ms crisp ease).</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. Guidelines (Do / Don't Matrix) -->
+    <section id="guidelines" class="band-canvas section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__meta">
+            <span class="eyebrow"><span class="eyebrow__num">08</span> SYSTEM GUARDRAILS</span>
+            <h2 class="text-display-lg">DO &amp; DON'T GUIDELINES</h2>
+          </div>
+        </div>
+
+        <div class="do-dont-grid">
+          <div class="guideline-box">
+            <span class="guideline-badge guideline-badge--do">DO</span>
+            <strong class="text-heading-sm">Borderless Surface Stepping &amp; 120px Space</strong>
+            <p class="text-body-sm">
+              Separate surfaces using Cool Stone (#DEDEDE), Crisp White (#FFFFFF), Warm Sand (#E4DED2), and 120px macro
+              section padding. Keep borders strictly on border buttons and rounded pill tags.
+            </p>
+          </div>
+          <div class="guideline-box">
+            <span class="guideline-badge guideline-badge--dont">DON'T</span>
+            <strong class="text-heading-sm">No Card Borders, Shadows, or Glass Blur</strong>
+            <p class="text-body-sm">
+              Never wrap cards, sections, headers, or grids in borders, never use drop-shadows or blur, and never use
+              rounded corners outside tag chips.
+            </p>
+          </div>
+
+          <div class="guideline-box">
+            <span class="guideline-badge guideline-badge--do">DO</span>
+            <strong class="text-heading-sm">Negative Display Tracking &amp; 400 Weight Labels</strong>
+            <p class="text-body-sm">
+              Apply negative letter-spacing (-0.04em / -0.03em) to Helvetica Neue Bold display headings, keep body/UI at 0 tracking,
+              and set micro/tabular labels to Helvetica Neue 400.
+            </p>
+          </div>
+          <div class="guideline-box">
+            <span class="guideline-badge guideline-badge--dont">DON'T</span>
+            <strong class="text-heading-sm">No Body Tracking Hacks or Doodle Overuse</strong>
+            <p class="text-body-sm">
+              Never add tracking to body paragraphs, never exceed 3 curated case studies, and keep doodles strictly to
+              About and Footer contrast moments.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 09. Footer Pattern Preview -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__top">
+        <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+          <span class="eyebrow"><span class="eyebrow__num">09</span> FOOTER PATTERN</span>
+          <h2 class="text-display-lg">LET'S BUILD <span class="text-accent">EFFORTLESS</span> UX</h2>
+          <p class="text-body-md">Available for Senior UX/UI roles and select freelance product engagements.</p>
+        </div>
+
+        <div class="site-footer__actions">
+          <button type="button" class="btn btn--primary btn--lg" data-copy-email="Designarbaaz@gmail.com">COPY EMAIL</button>
+          <a href="Files/Md%20Arbaz%20-%20CV2026.pdf" class="btn btn--secondary btn--lg" target="_blank" rel="noopener">DOWNLOAD CV ↗</a>
+          <a href="https://www.linkedin.com/in/designarbaaz/" class="btn btn--ghost btn--lg" target="_blank" rel="noopener">LINKEDIN ↗</a>
+          <a href="https://www.behance.net/Designarbaaz" class="btn btn--ghost btn--lg" target="_blank" rel="noopener">BEHANCE ↗</a>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <span>MD ARBAAZ • SAKET, NEW DELHI</span>
+        <div style="display: flex; align-items: center; gap: var(--space-4);">
+          <a href="styleguide.html" class="inline-link">BACK TO STYLEGUIDE <span class="btn__arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="ds-toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="scripts/design-system.js"></script>
+</body>
+</html>
