@@ -9,6 +9,14 @@
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/components.css">
   <link rel="stylesheet" href="styles/portfolio.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('arbaaz-theme');
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
   <script src="scripts/design-system.js" defer></script>
 </head>
 <body>
@@ -30,6 +38,15 @@
         <a href="#about" class="nav-link">ABOUT ME</a>
         <a href="#statement-showcase" class="nav-link">WORK</a>
         <a href="#contact" class="nav-link">CONTACT ME</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Toggle light / dark mode">
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
       </nav>
     </div>
   </header>
@@ -64,9 +81,6 @@
         <div class="hero-scribble hero-scribble--two" aria-hidden="true">
           <video src="assets/scribble.mp4" autoplay loop muted playsinline preload="auto"></video>
         </div>
-        <div class="hero-scribble hero-scribble--three" aria-hidden="true">
-          <video src="assets/scribble.mp4" autoplay loop muted playsinline preload="auto"></video>
-        </div>
         <div class="hero-art">
           <video
             src="assets/art-1.mp4"
@@ -79,6 +93,40 @@
           </video>
         </div>
         <span id="hero-arbaaz" class="hero-wordmark" aria-label="ARBAAZ"><span class="hero-wordmark__inner" aria-hidden="true"><span class="hero-char" style="--char-i: 0;">A</span><span class="hero-char" style="--char-i: 1;">R</span><span class="hero-char" style="--char-i: 2;">B</span><span class="hero-char" style="--char-i: 3;">A</span><span class="hero-char" style="--char-i: 4;">A</span><span class="hero-char" style="--char-i: 5;">Z</span></span></span>
+      </div>
+    </section>
+
+    <!-- 1.5 Worked With — Scroll-Driven Parallel Client Logo Pill Rows -->
+    <section id="worked-with" class="band-canvas worked-with" aria-label="Brands worked with">
+      <div class="container">
+        <div class="worked-with__intro">
+          <h2 class="worked-with__heading">Worked With</h2>
+          <p class="worked-with__subtext">Trusted by teams across retail, real estate, manufacturing, and digital products.</p>
+        </div>
+      </div>
+
+      <div class="worked-with__rails">
+        <div class="worked-with__row" data-parallax-row="left">
+          <span class="client-pill"><img src="assets/client-logos/Apl-appllo.png" alt="APL Apollo" loading="lazy" decoding="async"></span>
+          <span class="client-pill"><img src="assets/client-logos/Duroflex.png" alt="Duroflex" loading="lazy" decoding="async"></span>
+          <span class="client-pill"><img src="assets/client-logos/Haldirams.png" alt="Haldiram's" loading="lazy" decoding="async"></span>
+          <span class="client-pill"><img src="assets/client-logos/Hero-homes.png" alt="Hero Homes" loading="lazy" decoding="async"></span>
+          <span class="client-pill" aria-hidden="true"><img src="assets/client-logos/Apl-appllo.png" alt="" loading="lazy" decoding="async"></span>
+          <span class="client-pill" aria-hidden="true"><img src="assets/client-logos/Duroflex.png" alt="" loading="lazy" decoding="async"></span>
+          <span class="client-pill" aria-hidden="true"><img src="assets/client-logos/Haldirams.png" alt="" loading="lazy" decoding="async"></span>
+          <span class="client-pill" aria-hidden="true"><img src="assets/client-logos/Hero-homes.png" alt="" loading="lazy" decoding="async"></span>
+        </div>
+
+        <div class="worked-with__row" data-parallax-row="right">
+          <span class="client-pill"><img src="assets/client-logos/Instax.png" alt="Instax" loading="lazy" decoding="async"></span>
+          <span class="client-pill"><img src="assets/client-logos/Kajaria.png" alt="Kajaria" loading="lazy" decoding="async"></span>
+          <span class="client-pill"><img src="assets/client-logos/Merino.png" alt="Merino" loading="lazy" decoding="async"></span>
+          <span class="client-pill"><img src="assets/client-logos/Padmani-vna.png" alt="Padmini VNA" loading="lazy" decoding="async"></span>
+          <span class="client-pill" aria-hidden="true"><img src="assets/client-logos/Instax.png" alt="" loading="lazy" decoding="async"></span>
+          <span class="client-pill" aria-hidden="true"><img src="assets/client-logos/Kajaria.png" alt="" loading="lazy" decoding="async"></span>
+          <span class="client-pill" aria-hidden="true"><img src="assets/client-logos/Merino.png" alt="" loading="lazy" decoding="async"></span>
+          <span class="client-pill" aria-hidden="true"><img src="assets/client-logos/Padmani-vna.png" alt="" loading="lazy" decoding="async"></span>
+        </div>
       </div>
     </section>
 
@@ -96,21 +144,17 @@
             <h2 id="statement-kinetic" class="statement-text is-playing" aria-label="Good Design, Made Easy">
               <span class="statement-line" aria-hidden="true">
                 <span class="st-word st-word--1">Good</span>
-                <span class="st-mark st-mark--1">
-                  <svg viewBox="0 0 60 44" focusable="false" aria-hidden="true">
-                    <rect class="st-shape st-shape--left st-shape--accent" x="2" y="9" width="26" height="26"/>
-                    <circle class="st-shape st-shape--right st-shape--ink" cx="44" cy="22" r="13"/>
-                  </svg>
+                <span class="st-mark st-mark--1" aria-hidden="true">
+                  <span class="st-shape st-shape--left st-shape--square st-shape--accent"></span>
+                  <span class="st-shape st-shape--right st-shape--circle st-shape--ink"></span>
                 </span>
                 <span class="st-word st-word--2">Design,</span>
               </span>
               <span class="statement-line" aria-hidden="true">
                 <span class="st-word st-word--3">Made</span>
-                <span class="st-mark st-mark--2">
-                  <svg viewBox="0 0 60 44" focusable="false" aria-hidden="true">
-                    <polygon class="st-shape st-shape--left st-shape--ink" points="2,35 16,9 30,35"/>
-                    <circle class="st-shape st-shape--right st-shape--accent" cx="45" cy="22" r="13"/>
-                  </svg>
+                <span class="st-mark st-mark--2" aria-hidden="true">
+                  <span class="st-shape st-shape--left st-shape--triangle st-shape--ink"></span>
+                  <span class="st-shape st-shape--right st-shape--circle st-shape--accent"></span>
                 </span>
                 <span class="st-word st-word--4">Easy</span>
               </span>

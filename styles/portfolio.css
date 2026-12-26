@@ -66,7 +66,7 @@ body {
 .hero-stage {
   position: relative;
   padding-top: clamp(8px, 1.5vh, 16px);
-  padding-bottom: clamp(16px, 3vh, 32px);
+  padding-bottom: clamp(12px, 2vh, 20px);
   padding-inline: clamp(16px, 2.5vw, 36px);
   display: flex;
   flex-direction: column;
@@ -93,24 +93,19 @@ body {
 }
 
 .hero-scribble--one {
-  left: clamp(2%, 14vw, 15%);
-  top: 10%;
-  width: clamp(56px, 8.5vw, 120px);
+  left: clamp(4%, 13vw, 15%);
+  top: 12%;
+  width: clamp(42px, 5vw, 72px);
   transform: rotate(-16deg);
+  opacity: 0.88;
 }
 
 .hero-scribble--two {
-  right: clamp(2%, 8vw, 10%);
-  top: -4%;
-  width: clamp(48px, 7vw, 102px);
+  right: clamp(4%, 8vw, 10%);
+  top: -2%;
+  width: clamp(38px, 4.4vw, 64px);
   transform: rotate(22deg) scaleX(-1);
-}
-
-.hero-scribble--three {
-  left: 62%;
-  bottom: 48%;
-  width: clamp(44px, 5.2vw, 76px);
-  transform: rotate(82deg);
+  opacity: 0.88;
 }
 
 .hero-art {
@@ -180,6 +175,110 @@ body {
 .hero-wordmark.is-docked {
   opacity: 0;
   pointer-events: none;
+}
+
+/* --- 1.5 Worked With — Scroll-Driven Parallel Client Logo Pill Rows --- */
+.worked-with {
+  position: relative;
+  background-color: var(--surface-canvas);
+  padding-top: clamp(36px, 5.5vh, 64px);
+  padding-bottom: clamp(40px, 6vh, 72px);
+  overflow-x: clip;
+}
+
+.worked-with__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  text-align: center;
+  margin-bottom: clamp(24px, 4vh, 40px);
+}
+
+.worked-with__heading {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  text-align: center;
+}
+
+.worked-with__subtext {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.worked-with__rails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: 100%;
+  overflow: hidden;
+  padding-block: var(--space-2);
+}
+
+.worked-with__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  width: max-content;
+  margin-inline: auto;
+  will-change: transform;
+}
+
+.client-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(108px, 10.8vw, 144px);
+  padding: 0 clamp(52px, 6vw, 88px);
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: transparent;
+  transition: background-color var(--duration-fast) var(--ease-crisp),
+              border-color var(--duration-fast) var(--ease-crisp);
+}
+
+.client-pill img {
+  height: clamp(44px, 4.6vw, 60px);
+  width: auto;
+  max-width: clamp(184px, 21vw, 276px);
+  object-fit: contain;
+  display: block;
+  filter: brightness(0);
+  transition: filter var(--duration-fast) var(--ease-crisp);
+}
+
+.client-pill:hover {
+  background-color: var(--ink-primary);
+}
+
+.client-pill:hover img {
+  filter: brightness(0) invert(1);
+}
+
+[data-theme="dark"] .client-pill img {
+  filter: brightness(0) invert(1);
+}
+
+[data-theme="dark"] .client-pill:hover img {
+  filter: brightness(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .worked-with__row {
+    transform: none !important;
+  }
 }
 
 /* --- 2. Pinned Statement -> Stacked Parallax Case Study Deck (3 Cards) --- */
@@ -383,15 +482,17 @@ body {
 .statement-scribble--left {
   left: clamp(3%, 8vw, 11%);
   top: 18%;
-  width: clamp(48px, 6.5vw, 96px);
+  width: clamp(40px, 4.6vw, 68px);
   transform: rotate(-18deg);
+  opacity: 0.88;
 }
 
 .statement-scribble--right {
   right: clamp(3%, 9vw, 12%);
   bottom: 16%;
-  width: clamp(42px, 5.5vw, 82px);
+  width: clamp(34px, 4vw, 58px);
   transform: rotate(26deg) scaleX(-1);
+  opacity: 0.88;
 }
 
 .statement-wrap {
@@ -433,31 +534,44 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.08em;
   width: 0.96em;
   height: 0.7em;
   margin-inline: 0.14em;
   overflow: hidden;
   vertical-align: middle;
-  will-change: width, margin, opacity;
-}
-
-.st-mark svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.st-shape--accent {
-  fill: var(--accent-primary);
-}
-
-.st-shape--ink {
-  fill: var(--ink-primary);
 }
 
 .st-shape {
-  transform-box: fill-box;
+  display: inline-block;
+  flex-shrink: 0;
   transform-origin: center center;
+  backface-visibility: hidden;
+}
+
+.st-shape--square {
+  width: 0.42em;
+  height: 0.42em;
+}
+
+.st-shape--circle {
+  width: 0.42em;
+  height: 0.42em;
+  border-radius: 50%;
+}
+
+.st-shape--triangle {
+  width: 0.46em;
+  height: 0.42em;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.st-shape--accent {
+  background-color: var(--accent-primary);
+}
+
+.st-shape--ink {
+  background-color: var(--ink-primary);
 }
 
 /* Active looping choreography (paused offscreen via JS IntersectionObserver) */
@@ -595,15 +709,17 @@ body {
 .about-scribble--top {
   right: clamp(4%, 9vw, 12%);
   top: 13%;
-  width: clamp(46px, 5.8vw, 84px);
+  width: clamp(38px, 4.2vw, 62px);
   transform: rotate(16deg);
+  opacity: 0.88;
 }
 
 .about-scribble--bottom {
   left: clamp(3%, 7vw, 10%);
   bottom: 9%;
-  width: clamp(38px, 4.6vw, 66px);
+  width: clamp(32px, 3.6vw, 52px);
   transform: rotate(-22deg) scaleX(-1);
+  opacity: 0.88;
 }
 
 .about-side__meta {
@@ -950,9 +1066,6 @@ body {
   .hero-wordmark {
     font-size: 20.5vw;
   }
-  .hero-scribble--three {
-    display: none;
-  }
   .statement-scribble--right {
     display: none;
   }
@@ -977,4 +1090,66 @@ body {
     flex-direction: column;
     gap: var(--space-1);
   }
+}
+
+/* --- Dark Mode Media, Icons & Poster Footer Overrides --- */
+[data-theme="dark"] .hero-art,
+[data-theme="dark"] .hero-scribble,
+[data-theme="dark"] .statement-scribble,
+[data-theme="dark"] .about-scribble {
+  mix-blend-mode: screen;
+}
+
+[data-theme="dark"] .hero-art video,
+[data-theme="dark"] .hero-scribble video,
+[data-theme="dark"] .statement-scribble video,
+[data-theme="dark"] .about-scribble video {
+  filter: invert(1) contrast(1.12);
+}
+
+[data-theme="dark"] .kajaria-reveal__arrow,
+[data-theme="dark"] .btn--secondary .io-icon,
+[data-theme="dark"] .btn--ghost .io-icon {
+  filter: invert(1);
+}
+
+[data-theme="dark"] .btn--secondary:hover .io-icon {
+  filter: none;
+}
+
+[data-theme="dark"] .poster-footer {
+  background-color: var(--surface-canvas);
+  color: #f2f2ef;
+  border-top: 1px solid rgba(242, 242, 239, 0.14);
+}
+
+[data-theme="dark"] .poster-footer__eyebrow,
+[data-theme="dark"] .poster-footer__wordmark {
+  color: #f2f2ef;
+}
+
+[data-theme="dark"] .poster-footer__desc {
+  color: rgba(242, 242, 239, 0.78);
+}
+
+[data-theme="dark"] .footer-pill {
+  color: #f2f2ef;
+  border-color: rgba(242, 242, 239, 0.85);
+}
+
+[data-theme="dark"] .footer-pill:hover,
+[data-theme="dark"] .footer-pill:focus-visible,
+[data-theme="dark"] .footer-pill.is-dragging {
+  background-color: #f2f2ef;
+  color: var(--surface-canvas);
+  border-color: #f2f2ef;
+}
+
+[data-theme="dark"] .poster-bottom__center {
+  color: rgba(242, 242, 239, 0.65);
+}
+
+[data-theme="dark"] .toast {
+  background-color: #f2f2ef;
+  color: #111111;
 }

@@ -98,3 +98,32 @@
   --duration-base: 320ms;
   --duration-draw: 900ms;
 }
+
+/* ==========================================================================
+   DARK THEME OVERRIDES (Activated via [data-theme="dark"] on <html>)
+   Light mode remains the default.
+   ========================================================================== */
+[data-theme="dark"] {
+  --surface-canvas: #111111;
+  --surface-paper: #181818;
+  --surface-muted: #20201f;
+  --surface-tint: #1b1916;
+
+  --ink-primary: #f2f2ef;
+  --ink-secondary: #b8b8b2;
+  --ink-muted: #8f8f88;
+  --ink-on-accent: #ffffff;
+
+  --accent-primary: #4d73ff;
+  --accent-primary-hover: #355ef5;
+  --accent-primary-soft: #1a244d;
+
+  --border-hairline: #2c2c29;
+  --border-strong: #f2f2ef;
+  --border-tint: #332f29;
+
+  --status-success: #4ad08a;
+  --status-success-bg: #12291d;
+  --status-danger: #ff6b6b;
+  --status-danger-bg: #331616;
+}

@@ -48,6 +48,41 @@
     }
   }
 
+  // 0. Minimal Light / Dark Mode Switcher (Light Mode Default)
+  const themeToggles = document.querySelectorAll('[data-theme-toggle]');
+  let onThemeChangeCallbacks = [];
+
+  function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    if (isDark) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    try {
+      localStorage.setItem('arbaaz-theme', isDark ? 'dark' : 'light');
+    } catch {}
+
+    themeToggles.forEach((btn) => {
+      btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    });
+
+    onThemeChangeCallbacks.forEach((cb) => cb(isDark));
+  }
+
+  if (themeToggles.length) {
+    const initialDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    themeToggles.forEach((btn) => {
+      btn.setAttribute('aria-pressed', initialDark ? 'true' : 'false');
+      btn.setAttribute('aria-label', initialDark ? 'Switch to light mode' : 'Switch to dark mode');
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+    });
+  }
+
   // 1. Copy Email Header / Footer Buttons
   document.querySelectorAll('[data-copy-email]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -275,7 +310,9 @@
         return;
       }
 
-      const t = 1 - Math.pow(1 - raw, 2.2);
+      // Pure linear glide keeps ARBAAZ as full-size as possible through the scroll
+      // while always gliding strictly above WORKED WITH (never overlapping it).
+      const t = raw;
       const stretch = 1.07 - 0.07 * t;
       const naturalY = metrics.startCenterY - scrollY;
       const currentY = metrics.startCenterY + (metrics.targetCenterY - metrics.startCenterY) * t;
@@ -467,6 +504,16 @@
       // Wave head travels slightly before start to slightly past end so all chars finish crisp Ink
       const head = progress * (totalChars + waveWidth * 1.4) - waveWidth * 0.4;
 
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const baseR = isDark ? 242 : 17;
+      const baseG = isDark ? 242 : 17;
+      const baseB = isDark ? 239 : 17;
+      const baseA = isDark ? 0.2 : 0.16;
+      const accR = isDark ? 77 : 11;
+      const accG = isDark ? 115 : 61;
+      const accB = isDark ? 255 : 255;
+      const settledColor = isDark ? '#f2f2ef' : '#111111';
+
       charEls.forEach((el, idx) => {
         const dist = idx - head; // >0 = ahead (dim), ~0 = crest (Cobalt), <0 = settled (Ink)
         let color;
@@ -475,33 +522,33 @@
 
         if (dist >= waveWidth) {
           // Before wave: muted ink, slightly lowered, completely upright
-          color = 'rgba(17, 17, 17, 0.16)';
+          color = `rgba(${baseR}, ${baseG}, ${baseB}, ${baseA})`;
           ty = 12;
           scale = 0.96;
         } else if (dist >= 0) {
           // Rising into Cobalt Blue crest (no tilt)
           const t = 1 - dist / waveWidth;
           const ease = t * t;
-          const r = mixChannel(17, 11, ease);
-          const g = mixChannel(17, 61, ease);
-          const b = mixChannel(17, 255, ease);
-          const a = (0.16 + 0.84 * ease).toFixed(3);
+          const r = mixChannel(baseR, accR, ease);
+          const g = mixChannel(baseG, accG, ease);
+          const b = mixChannel(baseB, accB, ease);
+          const a = (baseA + (1 - baseA) * ease).toFixed(3);
           color = `rgba(${r}, ${g}, ${b}, ${a})`;
           ty = 12 - 14 * ease;
           scale = 0.96 + 0.08 * ease;
         } else if (dist >= -waveWidth) {
-          // Settling from Cobalt Blue crest into crisp Ink (#111111), no tilt
+          // Settling from Cobalt Blue crest into crisp Ink, no tilt
           const t = Math.abs(dist) / waveWidth;
           const ease = 1 - Math.pow(1 - t, 1.8);
-          const r = mixChannel(11, 17, ease);
-          const g = mixChannel(61, 17, ease);
-          const b = mixChannel(255, 17, ease);
+          const r = mixChannel(accR, baseR, ease);
+          const g = mixChannel(accG, baseG, ease);
+          const b = mixChannel(accB, baseB, ease);
           color = `rgb(${r}, ${g}, ${b})`;
           ty = -2 * (1 - ease);
           scale = 1.04 - 0.04 * ease;
         } else {
           // Settled
-          color = '#111111';
+          color = settledColor;
           ty = 0;
           scale = 1;
         }
@@ -510,6 +557,10 @@
         el.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
       });
     }
+
+    onThemeChangeCallbacks.push(() => {
+      updateAboutWave();
+    });
 
     function onAboutScroll() {
       if (aboutRaf === null) {
@@ -925,7 +976,43 @@
     }
   }
 
-  // 15. Smooth Kinetic Scroll Reveal for Portfolio Sections
+  // 15. Worked With — Scroll-Driven Parallel Horizontal Logo Rows
+  const workedWithEl = document.getElementById('worked-with');
+  const parallaxRows = workedWithEl ? Array.from(workedWithEl.querySelectorAll('[data-parallax-row]')) : [];
+
+  if (workedWithEl && parallaxRows.length) {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let wwRaf = null;
+
+    function updateWorkedWithRows() {
+      wwRaf = null;
+      if (prefersReducedMotion.matches) return;
+
+      const rect = workedWithEl.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      const total = vh + rect.height;
+      const progress = Math.min(1, Math.max(0, (vh - rect.top) / total)); // 0 entering bottom -> 1 leaving top
+      const travel = Math.min(180, window.innerWidth * 0.14);
+      const shift = (progress - 0.5) * 2 * travel; // -travel -> +travel
+
+      parallaxRows.forEach((row) => {
+        const dir = row.getAttribute('data-parallax-row') === 'right' ? 1 : -1;
+        row.style.transform = `translate3d(${(shift * dir).toFixed(2)}px, 0, 0)`;
+      });
+    }
+
+    function onWorkedWithScroll() {
+      if (wwRaf === null) {
+        wwRaf = window.requestAnimationFrame(updateWorkedWithRows);
+      }
+    }
+
+    updateWorkedWithRows();
+    window.addEventListener('scroll', onWorkedWithScroll, { passive: true });
+    window.addEventListener('resize', onWorkedWithScroll, { passive: true });
+  }
+
+  // 16. Smooth Kinetic Scroll Reveal for Portfolio Sections
   const revealEls = document.querySelectorAll('[data-reveal]');
   if (revealEls.length) {
     if ('IntersectionObserver' in window) {
