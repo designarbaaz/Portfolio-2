@@ -1012,7 +1012,37 @@
     window.addEventListener('resize', onWorkedWithScroll, { passive: true });
   }
 
-  // 16. Smooth Kinetic Scroll Reveal for Portfolio Sections
+  // 16. Drag-to-Scroll for Single-Row Lifestyle Gallery Rail
+  document.querySelectorAll('[data-drag-scroll]').forEach((rail) => {
+    let isDown = false;
+    let startX = 0;
+    let startScroll = 0;
+
+    rail.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      isDown = true;
+      startX = e.clientX;
+      startScroll = rail.scrollLeft;
+      rail.classList.add('is-dragging');
+      rail.setPointerCapture(e.pointerId);
+    });
+
+    rail.addEventListener('pointermove', (e) => {
+      if (!isDown) return;
+      rail.scrollLeft = startScroll - (e.clientX - startX);
+    });
+
+    const stopDrag = () => {
+      if (!isDown) return;
+      isDown = false;
+      rail.classList.remove('is-dragging');
+    };
+
+    rail.addEventListener('pointerup', stopDrag);
+    rail.addEventListener('pointercancel', stopDrag);
+  });
+
+  // 17. Smooth Kinetic Scroll Reveal for Portfolio Sections
   const revealEls = document.querySelectorAll('[data-reveal]');
   if (revealEls.length) {
     if ('IntersectionObserver' in window) {

@@ -182,7 +182,7 @@ body {
   position: relative;
   background-color: var(--surface-canvas);
   padding-top: clamp(36px, 5.5vh, 64px);
-  padding-bottom: clamp(40px, 6vh, 72px);
+  padding-bottom: clamp(16px, 2.5vh, 28px);
   overflow-x: clip;
 }
 
@@ -279,6 +279,21 @@ body {
   .worked-with__row {
     transform: none !important;
   }
+}
+
+/* --- Floating Thinking Character GIF (Between Worked With & Statement) --- */
+.thinking-divider__img {
+  position: absolute;
+  top: clamp(8px, 3vh, 32px);
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  height: clamp(160px, 21vh, 225px);
+  width: auto;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: multiply;
+  filter: contrast(1.08) brightness(1.02);
 }
 
 /* --- 2. Pinned Statement -> Stacked Parallax Case Study Deck (3 Cards) --- */
@@ -662,6 +677,24 @@ body {
   }
 }
 
+/* --- Hand-Drawn Section Separator (Between Featured Projects & About Me) --- */
+.section-separator {
+  background-color: var(--surface-canvas);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-block: clamp(16px, 3vh, 36px);
+  padding-inline: var(--page-pad);
+}
+
+.section-separator__img {
+  width: clamp(240px, 34vw, 440px);
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  filter: contrast(1.12) brightness(1.04);
+}
+
 /* --- About Section (Centered Pinned Scroll-Scrubbed Statement + Metrics + Tool Marquee) --- */
 .about-track {
   position: relative;
@@ -812,6 +845,169 @@ body {
 .about-stat__label strong {
   font-weight: 600;
   color: var(--ink-primary);
+}
+
+/* --- 3.5 Personal Lifestyle Photographs (Single-Fold Horizontal Scroll, Randomly Placed) --- */
+.lifestyle-section {
+  position: relative;
+  background-color: var(--surface-canvas);
+  padding-top: clamp(32px, 5vh, 64px);
+  padding-bottom: clamp(48px, 8vh, 96px);
+  overflow: hidden;
+}
+
+.lifestyle-rail {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: clamp(18px, 2.6vw, 38px);
+  padding: clamp(72px, 11vh, 112px) clamp(24px, 5vw, 72px) clamp(80px, 12vh, 120px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lifestyle-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.lifestyle-rail.is-dragging {
+  cursor: grabbing;
+}
+
+.life-print {
+  position: relative;
+  flex: 0 0 auto;
+  margin: 0;
+  width: clamp(210px, 22vw, 290px);
+  transition: transform var(--duration-base) var(--ease-crisp);
+}
+
+.life-print__frame {
+  padding: 6px;
+  background-color: var(--surface-paper);
+  overflow: hidden;
+}
+
+.life-print__frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+  -webkit-user-drag: none;
+}
+
+.life-print--one {
+  z-index: 2;
+  transform: translate(0, -34px) rotate(-4.2deg) scale(1.02);
+}
+
+.life-print--two {
+  z-index: 1;
+  transform: translate(-18px, 38px) rotate(2.8deg) scale(0.94);
+}
+
+.life-print--three {
+  z-index: 3;
+  transform: translate(-10px, -16px) rotate(-1.9deg) scale(1.05);
+}
+
+.life-print--four {
+  z-index: 2;
+  transform: translate(-22px, 42px) rotate(3.6deg) scale(0.96);
+}
+
+.life-print--five {
+  z-index: 3;
+  transform: translate(-8px, -38px) rotate(-3.1deg) scale(1.03);
+}
+
+.life-print--six {
+  z-index: 1;
+  transform: translate(-14px, 22px) rotate(2.2deg) scale(0.95);
+}
+
+.life-print:hover {
+  z-index: 6;
+}
+
+.life-print--one:hover   { transform: translate(0, -40px) rotate(0deg) scale(1.05); }
+.life-print--two:hover   { transform: translate(-18px, 30px) rotate(0deg) scale(1.01); }
+.life-print--three:hover { transform: translate(-10px, -22px) rotate(0deg) scale(1.08); }
+.life-print--four:hover  { transform: translate(-22px, 34px) rotate(0deg) scale(1.02); }
+.life-print--five:hover  { transform: translate(-8px, -44px) rotate(0deg) scale(1.06); }
+.life-print--six:hover   { transform: translate(-14px, 14px) rotate(0deg) scale(1.01); }
+
+/* Hand-Drawn Fine-Liner Notes & Curved Arrows */
+.life-note {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-sans);
+  font-size: clamp(0.75rem, 0.9vw, 0.875rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.life-arrow {
+  width: clamp(34px, 3.8vw, 48px);
+  height: auto;
+  display: block;
+  color: var(--ink-primary);
+  flex-shrink: 0;
+}
+
+.life-note--one {
+  top: -42px;
+  left: -8px;
+  transform: rotate(-3deg);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.life-note--two {
+  bottom: -48px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.life-note--three {
+  top: -42px;
+  right: -8px;
+  transform: rotate(3deg);
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+@media (max-width: 640px) {
+  .lifestyle-rail {
+    gap: 18px;
+    padding: 64px 20px 72px;
+  }
+  .life-print {
+    width: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .life-print {
+    transition: none;
+  }
 }
 
 /* --- Full-Viewport Poster Footer (Freshman.tv Layout & Micro-Interactions) --- */
@@ -1096,14 +1292,18 @@ body {
 [data-theme="dark"] .hero-art,
 [data-theme="dark"] .hero-scribble,
 [data-theme="dark"] .statement-scribble,
-[data-theme="dark"] .about-scribble {
+[data-theme="dark"] .about-scribble,
+[data-theme="dark"] .thinking-divider__img,
+[data-theme="dark"] .section-separator__img {
   mix-blend-mode: screen;
 }
 
 [data-theme="dark"] .hero-art video,
 [data-theme="dark"] .hero-scribble video,
 [data-theme="dark"] .statement-scribble video,
-[data-theme="dark"] .about-scribble video {
+[data-theme="dark"] .about-scribble video,
+[data-theme="dark"] .thinking-divider__img,
+[data-theme="dark"] .section-separator__img {
   filter: invert(1) contrast(1.12);
 }
 
@@ -1115,6 +1315,10 @@ body {
 
 [data-theme="dark"] .btn--secondary:hover .io-icon {
   filter: none;
+}
+
+[data-theme="dark"] .life-print__frame {
+  background-color: #e8e6e0;
 }
 
 [data-theme="dark"] .poster-footer {
