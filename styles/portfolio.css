@@ -281,13 +281,13 @@ body {
   }
 }
 
-/* --- Floating Thinking Character GIF (Between Worked With & Statement) --- */
+/* --- Floating Character GIF (Between Worked With & Statement) --- */
 .thinking-divider__img {
   position: absolute;
-  top: clamp(8px, 3vh, 32px);
+  top: clamp(0px, 1.5vh, 18px);
   left: 50%;
   transform: translateX(-50%) rotate(-3deg);
-  height: clamp(160px, 21vh, 225px);
+  height: clamp(140px, 20vh, 190px);
   width: auto;
   display: block;
   pointer-events: none;
@@ -704,7 +704,7 @@ body {
 .about-pin {
   position: sticky;
   top: 61px;
-  height: calc(100vh - 61px);
+  height: calc(82vh - 61px);
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -720,7 +720,7 @@ body {
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
-  gap: clamp(24px, 3.2vh, 38px);
+  gap: clamp(18px, 2.5vh, 28px);
 }
 
 .about-scribble {
@@ -851,8 +851,9 @@ body {
 .lifestyle-section {
   position: relative;
   background-color: var(--surface-canvas);
-  padding-top: clamp(32px, 5vh, 64px);
-  padding-bottom: clamp(48px, 8vh, 96px);
+  margin-top: 0;
+  padding-top: 0;
+  padding-bottom: clamp(24px, 4vh, 48px);
   overflow: hidden;
 }
 
@@ -861,7 +862,7 @@ body {
   align-items: center;
   flex-wrap: nowrap;
   gap: clamp(18px, 2.6vw, 38px);
-  padding: clamp(72px, 11vh, 112px) clamp(24px, 5vw, 72px) clamp(80px, 12vh, 120px);
+  padding: clamp(92px, 12vh, 124px) clamp(24px, 5vw, 72px) clamp(80px, 12vh, 120px);
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
@@ -995,9 +996,12 @@ body {
 }
 
 @media (max-width: 640px) {
+  .lifestyle-section {
+    margin-top: 0;
+  }
   .lifestyle-rail {
     gap: 18px;
-    padding: 64px 20px 72px;
+    padding: 88px 20px 72px;
   }
   .life-print {
     width: 220px;
@@ -1008,6 +1012,23 @@ body {
   .life-print {
     transition: none;
   }
+}
+
+/* --- Centered Thinking Character GIF Below Photo Gallery --- */
+.lifestyle-thinking {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: clamp(8px, 1.5vh, 20px);
+  padding-inline: var(--page-pad);
+}
+
+.lifestyle-thinking__img {
+  height: clamp(220px, 32vh, 300px);
+  width: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  filter: grayscale(1) contrast(1.08) brightness(1.02);
 }
 
 /* --- Full-Viewport Poster Footer (Freshman.tv Layout & Micro-Interactions) --- */
@@ -1028,7 +1049,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(48px, 8vh, 84px) clamp(20px, 3vw, 48px) var(--space-6);
+  padding: clamp(28px, 4.5vh, 52px) clamp(20px, 3vw, 48px) var(--space-5);
   will-change: transform;
 }
 
@@ -1037,10 +1058,10 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   text-align: center;
-  gap: clamp(14px, 2.2vh, 24px);
-  padding-bottom: clamp(12px, 2vh, 24px);
+  gap: clamp(10px, 1.8vh, 18px);
+  padding-bottom: 0;
 }
 
 .poster-footer__head {
@@ -1068,7 +1089,7 @@ body {
 
 .poster-footer__wordmark {
   font-family: var(--font-sans);
-  font-size: clamp(2.65rem, 8.2vw, 7.25rem);
+  font-size: clamp(2.4rem, 7vw, 6.25rem);
   font-weight: 700;
   line-height: 0.94;
   letter-spacing: -0.04em;
@@ -1095,13 +1116,52 @@ body {
   color: rgba(255, 255, 255, 0.9);
 }
 
+/* Big Direct Email (mailto) + Solid Cobalt Rounded CTA */
+.poster-footer__direct {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.5vh, 16px);
+  margin-top: clamp(4px, 1vh, 12px);
+}
+
+.poster-footer__email-big {
+  font-family: var(--font-sans);
+  font-size: clamp(1.35rem, 2.8vw, 2.45rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--surface-paper);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  transition: color var(--duration-fast) var(--ease-crisp),
+              text-decoration-color var(--duration-fast) var(--ease-crisp);
+}
+
+.poster-footer__email-big:hover,
+.poster-footer__email-big:focus-visible {
+  color: var(--accent-primary);
+  text-decoration-color: var(--accent-primary);
+}
+
+.poster-footer__msg-arrow {
+  transform: rotate(-45deg);
+  transition: transform var(--duration-fast) var(--ease-crisp);
+}
+
+.poster-footer__msg-btn:hover .poster-footer__msg-arrow {
+  transform: rotate(-45deg) translate(2px, 0);
+}
+
 /* --- Interactive Lightweight Physics CTA Pills Arena --- */
 .pill-arena {
   position: relative;
   width: 100%;
   flex: 0 0 auto;
-  height: clamp(180px, 25vh, 230px);
-  margin-top: clamp(8px, 1.5vh, 16px);
+  height: clamp(140px, 20vh, 180px);
+  margin-top: clamp(4px, 1vh, 12px);
 }
 
 .footer-pill {
@@ -1294,7 +1354,8 @@ body {
 [data-theme="dark"] .statement-scribble,
 [data-theme="dark"] .about-scribble,
 [data-theme="dark"] .thinking-divider__img,
-[data-theme="dark"] .section-separator__img {
+[data-theme="dark"] .section-separator__img,
+[data-theme="dark"] .lifestyle-thinking__img {
   mix-blend-mode: screen;
 }
 
@@ -1305,6 +1366,10 @@ body {
 [data-theme="dark"] .thinking-divider__img,
 [data-theme="dark"] .section-separator__img {
   filter: invert(1) contrast(1.12);
+}
+
+[data-theme="dark"] .lifestyle-thinking__img {
+  filter: grayscale(1) invert(1) contrast(1.12);
 }
 
 [data-theme="dark"] .kajaria-reveal__arrow,
@@ -1328,8 +1393,15 @@ body {
 }
 
 [data-theme="dark"] .poster-footer__eyebrow,
-[data-theme="dark"] .poster-footer__wordmark {
+[data-theme="dark"] .poster-footer__wordmark,
+[data-theme="dark"] .poster-footer__email-big {
   color: #f2f2ef;
+}
+
+[data-theme="dark"] .poster-footer__email-big:hover,
+[data-theme="dark"] .poster-footer__email-big:focus-visible {
+  color: var(--accent-primary);
+  text-decoration-color: var(--accent-primary);
 }
 
 [data-theme="dark"] .poster-footer__desc {

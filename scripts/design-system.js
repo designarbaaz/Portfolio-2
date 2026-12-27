@@ -208,12 +208,22 @@
     });
   }
 
-  // 6. Pending Case Study Page Feedback
+  // 6. Pending Case Study Page / Form Feedback
   document.querySelectorAll('[data-case-pending]').forEach((link) => {
     link.addEventListener('click', (event) => {
       event.preventDefault();
       const title = link.getAttribute('data-case-pending') || 'Case Study';
       showToast(`${title} case study template comes next`);
+    });
+  });
+
+  document.querySelectorAll('[data-form-pending]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const href = link.getAttribute('href');
+      if (!href || href === '#contact' || href === '#') {
+        event.preventDefault();
+        showToast('Paste your Google Form URL to activate this button');
+      }
     });
   });
 
