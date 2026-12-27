@@ -11,7 +11,6 @@
   border-radius: var(--radius-none);
   box-shadow: var(--shadow-none);
   text-shadow: var(--shadow-none);
-  letter-spacing: var(--tracking-none);
 }
 
 html {
