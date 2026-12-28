@@ -473,6 +473,25 @@
     updateStatementScroll();
     window.addEventListener('scroll', onStatementScroll, { passive: true });
     window.addEventListener('resize', onStatementScroll, { passive: true });
+
+    // Jump straight to the active rested position of a deck card (e.g. Card 01 for WORK / Hero CTA)
+    document.querySelectorAll('[data-scroll-card]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const cardIndex = parseInt(link.getAttribute('data-scroll-card') || '0', 10);
+        if (prefersReducedMotion.matches) return;
+        event.preventDefault();
+
+        const pin = showcaseEl.querySelector('.statement-pin');
+        const headerOffset = 61;
+        const pinHeight = pin ? pin.offsetHeight : window.innerHeight - headerOffset;
+        const totalScroll = Math.max(1, showcaseEl.offsetHeight - pinHeight);
+        const showcaseTop = showcaseEl.getBoundingClientRect().top + (window.scrollY || 0);
+        const targetPhase = Math.min(totalPhases, Math.max(0, cardIndex + 1));
+        const targetY = showcaseTop - headerOffset + (targetPhase / totalPhases) * totalScroll;
+
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      });
+    });
   }
 
   // 11. Pause Kinetic Statement Loop When Offscreen
