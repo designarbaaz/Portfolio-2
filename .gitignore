@@ -5,11 +5,13 @@
 
 # Raw design / reference files not used directly on the live site
 Files/References.pdf
-Files/Kajaria/Screens/
-Files/Kajaria/Videos/
+Files/Kajaria/Videos/*.mov
 assets/Screen Recording*.mov
 assets/Scribble-3.mp4
 
 # Keep live assets explicitly needed by the portfolio
 !Files/Md Arbaz - CV2026.pdf
 !Files/Kajaria/thumbnail-final-2.mp4
+!Files/Kajaria/Screens/
+!Files/Kajaria/Videos/Tiles-calculator.mp4
+!Files/Kajaria/Videos/Where-to-buy.mp4

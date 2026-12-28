@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redesigning Kajaria: 6,000+ SKU Catalogue Redesign | Md Arbaaz</title>
+  <meta name="description" content="How I tackled cognitive overload on India’s largest tile platform—cutting discovery time to under 6 seconds and boosting user retention by 25% with intent-based navigation and WebAR.">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/portfolio.css">
+  <link rel="stylesheet" href="styles/case-study.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('arbaaz-theme');
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        if (!window.chrome && /^((?!chrome|crios|android).)*safari/i.test(navigator.userAgent)) {
+          document.documentElement.classList.add('is-safari');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="scripts/design-system.js" defer></script>
+  <script src="scripts/case-study.js" defer></script>
+</head>
+<body>
+
+  <!-- Shared Minimal Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="site-header__left">
+        <a href="index.html#kajaria-reveal" class="cs-back-link" aria-label="Back to Work">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          <span>Back to Work</span>
+        </a>
+      </div>
+
+      <a href="index.html" class="site-header__brand cs-brand-visible" aria-label="ARBAAZ — Back to Home">
+        <span>ARBAAZ</span>
+      </a>
+
+      <nav class="site-header__nav" aria-label="Case Study Navigation">
+        <a href="index.html#kajaria-reveal" class="nav-link nav-link--desktop">WORK</a>
+        <a href="index.html#about" class="nav-link nav-link--desktop">ABOUT ME</a>
+        <a href="#contact" class="nav-link nav-link--desktop">CONTACT ME</a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu">
+          <svg class="menu-toggle__open" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg class="menu-toggle__close" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Toggle light / dark mode">
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <div class="container mobile-menu__inner">
+        <a href="index.html#kajaria-reveal" class="mobile-menu__link">WORK</a>
+        <a href="index.html#about" class="mobile-menu__link">ABOUT ME</a>
+        <a href="#contact" class="mobile-menu__link">CONTACT ME</a>
+        <button type="button" class="mobile-menu__email" data-copy-email="Designarbaaz@gmail.com">DESIGNARBAAZ@GMAIL.COM</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 01. Hero & Project Metadata -->
+    <section class="cs-band-canvas cs-hero" aria-labelledby="cs-title">
+      <div class="cs-container-split">
+        <span class="cs-eyebrow">
+          <span>Case Study · Enterprise UX Redesign</span>
+        </span>
+
+        <h1 id="cs-title" class="cs-hero__title">
+          Redesigning Kajaria: From a Confusing 6,000+ SKU Catalogue to Effortless Spatial Discovery
+        </h1>
+
+        <p class="cs-hero__subtitle">
+          How I tackled cognitive overload on India’s largest tile platform—cutting discovery time to under 6 seconds and boosting user retention by 25% with intent-based navigation and WebAR.
+        </p>
+
+        <dl class="cs-meta-strip">
+          <div>
+            <dt class="cs-meta-item__label">Role</dt>
+            <dd class="cs-meta-item__value">Lead UX Designer</dd>
+          </div>
+          <div>
+            <dt class="cs-meta-item__label">Timeline</dt>
+            <dd class="cs-meta-item__value">12 Weeks (End-to-End)</dd>
+          </div>
+          <div>
+            <dt class="cs-meta-item__label">Core Scope</dt>
+            <dd class="cs-meta-item__value">0-to-1 Redesign, Design System, WebAR</dd>
+          </div>
+          <div>
+            <dt class="cs-meta-item__label">Domain</dt>
+            <dd class="cs-meta-item__value">Building Materials &amp; Real Estate</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 02. The Emotional Hook -->
+    <section id="hook" class="cs-band-paper cs-section" aria-label="The Emotional Hook">
+      <div class="cs-container-split cs-rail-layout">
+        <div class="cs-rail-label">
+          <span class="cs-eyebrow">
+            <span class="cs-eyebrow__num">02</span>
+            <span>The Emotional Hook</span>
+          </span>
+        </div>
+
+        <div>
+          <div class="cs-quote-mark" aria-hidden="true">“</div>
+          <div class="cs-hook-copy">
+            <p>
+              It’s 7:45 PM on a Tuesday evening in South Delhi. Priya, an interior architect, is sitting in a living room consultation with an impatient homeowner couple. They need to approve 4 vitrified floor tiles before civil work begins tomorrow morning.
+            </p>
+            <p>
+              She opens India’s largest tile manufacturer website on her iPad. She searches for 'matte finish beige tiles 60x120'. The page freezes, drops her into a cryptic 6-column mega-menu of factory series codes, and offers a pixelated PDF catalog download. After 3 minutes of spinning loaders, the client sighs: 'Let’s just look at another brand tomorrow.'
+            </p>
+          </div>
+
+          <div class="cs-strategic-q">
+            <span class="cs-strategic-q__label">The Strategic Question</span>
+            <p>
+              How did an industry titan with 40%+ market share leak millions in high-intent buyer inquiries at the exact moment of decision—and how could a UX overhaul bridge the digital-to-showroom divide?
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Executive Solution Preview -->
+    <section id="solution" class="cs-band-canvas cs-section" aria-label="Executive Solution Preview">
+      <div class="cs-container-wide">
+        <span class="cs-eyebrow">
+          <span class="cs-eyebrow__num">03</span>
+          <span>Executive Solution Preview</span>
+        </span>
+
+        <div class="cs-hero-media">
+          <video
+            src="Files/Kajaria/thumbnail-final-2.mp4"
+            autoplay
+            loop
+            muted
+            playsinline
+            webkit-playsinline
+            disableRemotePlayback
+            preload="metadata"
+            aria-label="Kajaria Ceramics Reimagined Discovery Engine">
+          </video>
+        </div>
+
+        <div class="cs-pillars">
+          <div class="cs-pillar">
+            <span class="cs-pillar__num">1</span>
+            <span class="cs-pillar__text">Visual-First Intent Search (By Room, Mood &amp; Texture)</span>
+          </div>
+          <div class="cs-pillar">
+            <span class="cs-pillar__num">2</span>
+            <span class="cs-pillar__text">WebAR Spatial "Try in Room" Engine (Zero Download)</span>
+          </div>
+          <div class="cs-pillar">
+            <span class="cs-pillar__num">3</span>
+            <span class="cs-pillar__text">1-Click WhatsApp Verified Dealer Routing &amp; Sample Pass</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Problem & Business Context -->
+    <section id="problem" class="cs-band-paper cs-section" aria-labelledby="problem-title">
+      <div class="cs-container-split">
+        <div class="cs-section-head">
+          <span class="cs-eyebrow">
+            <span class="cs-eyebrow__num">04</span>
+            <span>Problem &amp; Business Context</span>
+          </span>
+          <h2 id="problem-title" class="cs-section-title">The Broken Funnel: Where Intent Evaporated</h2>
+          <p class="cs-section-lead">
+            Despite commanding 40%+ market share offline, Kajaria’s digital presence operated as an unsearchable digital brochure that alienated both retail homeowners and trade architects.
+          </p>
+        </div>
+
+        <div class="cs-problem-grid">
+          <div>
+            <div class="cs-problem-col__eyebrow">The Business Metric Broken</div>
+            <h3 class="cs-problem-col__title">Catastrophic Bounce &amp; Zero Showroom Attribution</h3>
+            <ul class="cs-clean-list">
+              <li><strong>12-Second Average Session:</strong> 84% of incoming organic traffic bounced on the initial listing fold.</li>
+              <li><strong>Total Retail Disconnect:</strong> No digital trail connected online catalog views to visits across 1,200+ offline dealers.</li>
+              <li><strong>High Support Overhead:</strong> 350+ weekly phone inquiries solely asking: "Where can I buy this tile and what are the actual dimensions?"</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="cs-problem-col__eyebrow">Root Cause in User Behavior</div>
+            <h3 class="cs-problem-col__title">Cognitive Overload &amp; Search Friction</h3>
+            <ul class="cs-clean-list">
+              <li><strong>4,000+ Unfiltered SKUs:</strong> Catalog was organized by factory manufacturing lines instead of how users think (Room, Texture, Budget).</li>
+              <li><strong>Low Confidence Imagery:</strong> Pixelated low-res JPEGs failed to communicate true surface reflection, texture, and grout lines.</li>
+              <li><strong>Dead-End Product Pages:</strong> No quantity estimator, no tile calculators, and no clear way to locate local stock.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Stepped Typographic Impact Bars -->
+        <div class="cs-impact-wrap">
+          <div class="cs-impact-label">Measured Impact After Redesign</div>
+          <div class="cs-kpi-bars">
+            <div class="cs-kpi-bar cs-kpi-bar--one">
+              <div class="cs-kpi-bar__title">Session Duration Lift</div>
+              <div>
+                <div class="cs-kpi-bar__value">10x</div>
+                <p class="cs-kpi-bar__desc">Grew from 12 seconds to 2m 14s average engagement</p>
+              </div>
+            </div>
+
+            <div class="cs-kpi-bar cs-kpi-bar--two">
+              <div class="cs-kpi-bar__title">Single-Page Bounce Rate</div>
+              <div>
+                <div class="cs-kpi-bar__value">−34%</div>
+                <p class="cs-kpi-bar__desc">Reduced bounce from 84% to 50% across mobile &amp; desktop</p>
+              </div>
+            </div>
+
+            <div class="cs-kpi-bar cs-kpi-bar--three">
+              <div class="cs-kpi-bar__title">Dealer Inquiry Conversion</div>
+              <div>
+                <div class="cs-kpi-bar__value">+310%</div>
+                <p class="cs-kpi-bar__desc">Increase in verified dealer locator visits and sample shortlists</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Operational Reality Strip -->
+        <div class="cs-ops-strip">
+          <div class="cs-ops-strip__heading">Project Context &amp; Operational Reality</div>
+          <div class="cs-ops-grid">
+            <div>
+              <div class="cs-ops-item__label">Team Composition</div>
+              <p>1 Lead UX Designer (Me), 1 Product Manager, 1 Senior UI Designer, 4 Engineers</p>
+            </div>
+            <div>
+              <div class="cs-ops-item__label">Key Platform Constraints</div>
+              <p>Legacy ERP backend with slow API responses; strictly non-e-commerce (dealers fulfill orders)</p>
+            </div>
+            <div>
+              <div class="cs-ops-item__label">My Direct Ownership</div>
+              <p>Discovery research, Information Architecture, Wireframing, WebAR UX flow, Figma Tokens</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. The Redesigned Experience (40/60 Alternating Splits) -->
+    <section id="experience" class="cs-band-canvas cs-section" aria-labelledby="experience-title">
+      <div class="cs-container-split">
+        <div class="cs-section-head">
+          <span class="cs-eyebrow">
+            <span class="cs-eyebrow__num">05</span>
+            <span>The Redesigned Experience</span>
+          </span>
+          <h2 id="experience-title" class="cs-section-title">Walk with Priya: From Inspiration to Verified Showroom Visit</h2>
+          <p class="cs-section-lead">
+            Experience the redesigned ecosystem through the eyes of an architect guiding her clients through shortlisting, spatial preview, and physical showroom inspection.
+          </p>
+        </div>
+
+        <div class="cs-journey-list">
+
+          <!-- Step 01 -->
+          <article class="cs-split">
+            <div class="cs-split__copy">
+              <div class="cs-split__step">Step 01 · Intent-Driven Discovery</div>
+              <h3 class="cs-split__title">1. Zero-Jargon Text &amp; Image Search</h3>
+              <blockquote class="cs-split__quote">
+                “I just want to type 'black marble tile' or upload a pattern photo to find what I need fast.”
+              </blockquote>
+              <ul class="cs-split__bullets">
+                <li><strong>Natural-Language Search:</strong> Replaced factory codes and technical jargon with an open-intent bar that understands everyday queries like "black marble tile."</li>
+                <li><strong>Search by Image:</strong> Lets users upload a reference tile image to instantly surface visually similar products.</li>
+                <li><strong>Recent &amp; Popular Searches:</strong> Surfaced personal search history alongside trending queries to eliminate blank-state friction and speed up browsing.</li>
+              </ul>
+            </div>
+
+            <div class="cs-split__media">
+              <button
+                type="button"
+                class="cs-media-frame cs-media-frame--zoom"
+                data-zoom-src="Files/Kajaria/Screens/By%20User%20Journey/Step-%2001.png"
+                data-zoom-alt="Step 01: Mobile zero-jargon search and image crop discovery flow"
+                data-zoom-caption="Step 01 — Natural-language text search and image crop discovery on mobile.">
+                <img
+                  src="Files/Kajaria/Screens/By%20User%20Journey/Step-%2001.png"
+                  alt="Step 01: Mobile zero-jargon search and image crop discovery flow"
+                  loading="lazy"
+                  decoding="async">
+              </button>
+              <div class="cs-media-caption">
+                <span>Mobile discovery: Category → Search → Image Crop</span>
+                <span class="cs-zoom-hint">Click to enlarge</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Step 02 -->
+          <article class="cs-split cs-split--reverse">
+            <div class="cs-split__copy">
+              <div class="cs-split__step">Step 02 · Product Detail Inspection</div>
+              <h3 class="cs-split__title">2. Scannable Detail Page with Built-In Decision Tools</h3>
+              <blockquote class="cs-split__quote">
+                “Can I quickly check the tile's specs, preview it in my room, and save my top picks to compare later?”
+              </blockquote>
+              <ul class="cs-split__bullets">
+                <li><strong>Scannable Spec Hierarchy:</strong> Segregated sizes, finishes, and key durability badges (stain, scratch, and abrasion resistance) into a structured right-hand column for effortless scanning.</li>
+                <li><strong>Interactive Buying Tools:</strong> Embedded 360-Degree View, View in My Room, and a Tile Calculator directly above the primary CTAs to eliminate purchase guesswork.</li>
+                <li><strong>1-Click Shortlisting:</strong> Added a quick-save heart icon in the top-right header so Priya can bookmark tiles and compare her favourites later.</li>
+              </ul>
+            </div>
+
+            <div class="cs-split__media">
+              <button
+                type="button"
+                class="cs-media-frame cs-media-frame--zoom"
+                data-zoom-src="Files/Kajaria/Screens/By%20User%20Journey/Step-%2002.png"
+                data-zoom-alt="Step 02: Redesigned Kajaria product detail page"
+                data-zoom-caption="Step 02 — Scannable PDP with durability icons, secondary spatial tools, and primary Where to Buy CTA.">
+                <img
+                  src="Files/Kajaria/Screens/By%20User%20Journey/Step-%2002.png"
+                  alt="Step 02: Redesigned Kajaria product detail page"
+                  loading="lazy"
+                  decoding="async">
+              </button>
+              <div class="cs-media-caption">
+                <span>Desktop PDP with built-in buying utilities</span>
+                <span class="cs-zoom-hint">Click to enlarge</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Step 03 -->
+          <article class="cs-split">
+            <div class="cs-split__copy">
+              <div class="cs-split__step">Step 03 · Quantity Estimation</div>
+              <h3 class="cs-split__title">3. Guided 3-Step Tile &amp; Box Calculator</h3>
+              <blockquote class="cs-split__quote">
+                “How many boxes do I need for a 14×12ft room, and how much wastage buffer should I budget for?”
+              </blockquote>
+              <ul class="cs-split__bullets">
+                <li><strong>3-Step Guided Flow:</strong> Breaks down complex tile estimation into 3 friction-free steps: Area Size → Tile Size → Result.</li>
+                <li><strong>Dual Surface Calculation:</strong> Seamlessly toggle between Floor tile square footage and Wall tile perimeter height to calculate exact box counts.</li>
+                <li><strong>Built-In Wastage Allowance:</strong> Automatically incorporates a standard 10% cutting and installation margin to eliminate shortage headaches during construction.</li>
+              </ul>
+            </div>
+
+            <div class="cs-split__media">
+              <div class="cs-media-frame">
+                <video
+                  src="Files/Kajaria/Videos/Tiles-calculator.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  webkit-playsinline
+                  disableRemotePlayback
+                  preload="metadata"
+                  aria-label="Guided 3-step tile and box calculator walkthrough video">
+                </video>
+              </div>
+              <div class="cs-media-caption">
+                <span>Interactive 3-step calculator flow (Area → Tile Size → Result)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Step 04 -->
+          <article class="cs-split cs-split--reverse">
+            <div class="cs-split__copy">
+              <div class="cs-split__step">Step 04 · Physical Showroom Handoff</div>
+              <h3 class="cs-split__title">4. Verified Dealer Directory &amp; Direct Showroom Routing</h3>
+              <blockquote class="cs-split__quote">
+                “I want to feel the actual tile texture in person—which showroom near me stocks this collection and how do I reach them?”
+              </blockquote>
+              <ul class="cs-split__bullets">
+                <li><strong>Collection-Verified Dealers:</strong> Displays nearby showrooms with "Deals In" tags (Eternity, Gres, Vitronite), ensuring Priya only visits stores that actually carry her shortlisted collection.</li>
+                <li><strong>Direct Contact &amp; Zone Details:</strong> Surfaces exact street addresses, locality zones, and direct showroom manager phone numbers so buyers can call ahead with zero friction.</li>
+                <li><strong>1-Click Map Navigation:</strong> Pairs every showroom card with a prominent Get Direction action, seamlessly turning online research into physical store footfall.</li>
+              </ul>
+            </div>
+
+            <div class="cs-split__media">
+              <div class="cs-media-frame">
+                <video
+                  src="Files/Kajaria/Videos/Where-to-buy.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  webkit-playsinline
+                  disableRemotePlayback
+                  preload="metadata"
+                  aria-label="Verified dealer directory and showroom routing walkthrough video">
+                </video>
+              </div>
+              <div class="cs-media-caption">
+                <span>Verified showroom directory with 1-click Get Direction</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Core Strategic Decisions (Interactive Before / After Comparisons) -->
+    <section id="decisions" class="cs-band-paper cs-section" aria-labelledby="decisions-title">
+      <div class="cs-container-wide">
+        <div class="cs-section-head">
+          <span class="cs-eyebrow">
+            <span class="cs-eyebrow__num">06</span>
+            <span>Core Strategic Decisions</span>
+          </span>
+          <h2 id="decisions-title" class="cs-section-title">High-Impact UX Decisions Behind the Redesign</h2>
+          <p class="cs-section-lead">
+            A side-by-side breakdown of the biggest friction points I uncovered—and the targeted upgrades that solved them.
+          </p>
+        </div>
+
+        <div class="cs-decisions-list">
+
+          <!-- Decision Story 01 -->
+          <article class="cs-decision" data-compare-group>
+            <span class="cs-eyebrow">
+              <span class="cs-eyebrow__num">Decision Story 01</span>
+              <span>Information Architecture</span>
+            </span>
+            <h3 class="cs-decision__title">1. Replacing a Redundant, Jargon-Heavy Menu with Intent-Led Navigation</h3>
+
+            <div class="cs-decision__narrative">
+              <div class="cs-decision__dilemma">
+                <div class="cs-decision__subhead">1 · The Conflict &amp; Dilemma</div>
+                <p>
+                  The legacy header mirrored internal factory taxonomy rather than buyer intent. Duplicating identical rooms across separate "Wall" and "Floor" columns, gating the Tile Finder behind technical size and finish dropdowns, and dumping the Tile Visualiser next to Investor links under "More" created severe cognitive overload before users saw a single product.
+                </p>
+              </div>
+
+              <div>
+                <div class="cs-decision__subhead">2 · The Turning Point &amp; Trade-Offs</div>
+                <div class="cs-tradeoffs">
+                  <div class="cs-tradeoff cs-tradeoff--killed">
+                    <div class="cs-tradeoff__tag">Killed Direction</div>
+                    <div class="cs-tradeoff__name">Search-Only Minimalist Header</div>
+                    <p>Why rejected: Homeowners usually browse for visual inspiration before knowing exact tile types or names—removing structured browse paths would create blank-slate friction.</p>
+                  </div>
+                  <div class="cs-tradeoff cs-tradeoff--chosen">
+                    <div class="cs-tradeoff__tag">Chosen Strategy</div>
+                    <div class="cs-tradeoff__name">3-Pillar Intent Menu + Elevated Search</div>
+                    <p>Why it won: Grouped tiles around three natural mental models—Categories, Applications, and Collections—while isolating corporate links and elevating search into a full-width overlay.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cs-compare-bar">
+              <div class="cs-segmented" role="group" aria-label="Decision 01 comparison view">
+                <button type="button" class="cs-seg-btn" data-compare-mode="before" aria-pressed="false">Before · Legacy</button>
+                <button type="button" class="cs-seg-btn is-active" data-compare-mode="after" aria-pressed="true">After · Redesigned</button>
+                <button type="button" class="cs-seg-btn" data-compare-mode="both" aria-pressed="false">Side by side</button>
+              </div>
+              <span class="cs-zoom-hint">Click any screen to enlarge</span>
+            </div>
+
+            <div class="cs-compare-stage" data-compare-stage>
+              <div class="cs-compare-panel" data-compare-panel="before" hidden>
+                <button
+                  type="button"
+                  class="cs-media-frame cs-media-frame--zoom"
+                  data-zoom-src="Files/Kajaria/Screens/DECISIONS/DECISION%201.png"
+                  data-zoom-alt="Before: Legacy Kajaria header navigation with redundant Wall and Floor menus"
+                  data-zoom-caption="Before · Legacy Broken Baseline — Redundant Categorization & Jargon-Locked Discovery">
+                  <img src="Files/Kajaria/Screens/DECISIONS/DECISION%201.png" alt="Before: Legacy Kajaria header navigation with redundant Wall and Floor menus" loading="lazy" decoding="async">
+                </button>
+                <div class="cs-compare-panel__head">
+                  <span class="cs-compare-panel__badge">Before · Legacy Broken Baseline</span>
+                  <div class="cs-compare-panel__title">Redundant Categorization &amp; Jargon-Locked Discovery</div>
+                  <p class="cs-compare-panel__desc">Duplicate Wall/Floor lists doubled choices for multi-purpose tiles, the Tile Finder demanded technical dimensions upfront, and "More" mixed corporate governance with buying tools.</p>
+                </div>
+              </div>
+
+              <div class="cs-compare-panel cs-compare-panel--after" data-compare-panel="after">
+                <button
+                  type="button"
+                  class="cs-media-frame cs-media-frame--zoom"
+                  data-zoom-src="Files/Kajaria/Screens/DECISIONS/Consecutive%20Actions%201.png"
+                  data-zoom-alt="After: Redesigned 3-pillar intent menu and full-width search overlay"
+                  data-zoom-caption="After · Redesigned Production View — 3-Pillar Intent Navigation & Distraction-Free Search">
+                  <img src="Files/Kajaria/Screens/DECISIONS/Consecutive%20Actions%201.png" alt="After: Redesigned 3-pillar intent menu and full-width search overlay" loading="lazy" decoding="async">
+                </button>
+                <div class="cs-compare-panel__head">
+                  <span class="cs-compare-panel__badge">After · Redesigned Production View</span>
+                  <div class="cs-compare-panel__title">3-Pillar Intent Navigation &amp; Distraction-Free Search</div>
+                  <p class="cs-compare-panel__desc">Unified product discovery under Categories, Applications, and Collections, separated Investor &amp; Resources into dedicated menus, and elevated search into a full-width overlay.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="cs-decision__result">
+              <div class="cs-decision__result-label">3 · Measurable Result</div>
+              <p>Time-to-First-Tile: Dropped to &lt; 6 seconds, cutting entry bounce rates by 30% and driving deeper catalog exploration across both homeowners and trade specifiers.</p>
+            </div>
+          </article>
+
+          <!-- Decision Story 02 -->
+          <article class="cs-decision" data-compare-group>
+            <span class="cs-eyebrow">
+              <span class="cs-eyebrow__num">Decision Story 02</span>
+              <span>Product Discovery &amp; Merchandising</span>
+            </span>
+            <h3 class="cs-decision__title">2. Transforming a Flat, Jargon-Locked Catalog into a Contextual Showroom PLP</h3>
+
+            <div class="cs-decision__narrative">
+              <div class="cs-decision__dilemma">
+                <div class="cs-decision__subhead">1 · The Conflict &amp; Dilemma</div>
+                <p>
+                  The legacy listing page treated an emotional interior design purchase like a raw wholesale database. A dense, text-heavy corporate banner pushed products below the fold, flat texture thumbnails gave zero sense of spatial scale, and a rigid sidebar locked behind technical jargon left buyers unable to filter across 6,000+ tiles from one unified view.
+                </p>
+              </div>
+
+              <div>
+                <div class="cs-decision__subhead">2 · The Turning Point &amp; Trade-Offs</div>
+                <div class="cs-tradeoffs">
+                  <div class="cs-tradeoff cs-tradeoff--killed">
+                    <div class="cs-tradeoff__tag">Killed Direction</div>
+                    <div class="cs-tradeoff__name">Swatch-First Grid with Top Dropdown Filters</div>
+                    <p>Why rejected: Keeping flat tile swatches as the primary visual forced buyers to open dozens of tabs to imagine room context, while compact dropdowns broke down under multi-attribute filtering across 6,000+ SKUs.</p>
+                  </div>
+                  <div class="cs-tradeoff cs-tradeoff--chosen">
+                    <div class="cs-tradeoff__tag">Chosen Strategy</div>
+                    <div class="cs-tradeoff__name">Application-First Cards + Multi-Select Faceted Sidebar</div>
+                    <p>Why it won: Prioritized in-situ room photography on every product card alongside category hero banners and a multi-select sidebar built around plain-language parameters (Application, Color, Finish, Texture).</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cs-compare-bar">
+              <div class="cs-segmented" role="group" aria-label="Decision 02 comparison view">
+                <button type="button" class="cs-seg-btn" data-compare-mode="before" aria-pressed="false">Before · Legacy</button>
+                <button type="button" class="cs-seg-btn is-active" data-compare-mode="after" aria-pressed="true">After · Redesigned</button>
+                <button type="button" class="cs-seg-btn" data-compare-mode="both" aria-pressed="false">Side by side</button>
+              </div>
+              <span class="cs-zoom-hint">Click any screen to enlarge</span>
+            </div>
+
+            <div class="cs-compare-stage" data-compare-stage>
+              <div class="cs-compare-panel" data-compare-panel="before" hidden>
+                <button
+                  type="button"
+                  class="cs-media-frame cs-media-frame--zoom"
+                  data-zoom-src="Files/Kajaria/Screens/DECISIONS/DECISION%202.png"
+                  data-zoom-alt="Before: Legacy Kajaria listing page with corporate blue banner and flat swatch grid"
+                  data-zoom-caption="Before · Legacy Broken Baseline — Uninspired Text Banner & Context-Less Swatch Grid">
+                  <img src="Files/Kajaria/Screens/DECISIONS/DECISION%202.png" alt="Before: Legacy Kajaria listing page with corporate blue banner and flat swatch grid" loading="lazy" decoding="async">
+                </button>
+                <div class="cs-compare-panel__head">
+                  <span class="cs-compare-panel__badge">Before · Legacy Broken Baseline</span>
+                  <div class="cs-compare-panel__title">Uninspired Text Banner &amp; Context-Less Swatch Grid</div>
+                  <p class="cs-compare-panel__desc">A text-heavy blue banner pushed products below the fold, flat square swatches hid real-world scale, and limited jargon filters stalled discovery across 6,000+ tiles.</p>
+                </div>
+              </div>
+
+              <div class="cs-compare-panel cs-compare-panel--after" data-compare-panel="after">
+                <button
+                  type="button"
+                  class="cs-media-frame cs-media-frame--zoom"
+                  data-zoom-src="Files/Kajaria/Screens/DECISIONS/Consecutive%20Actions%202.png"
+                  data-zoom-alt="After: Redesigned contextual showroom PLP with multi-select filter sidebar"
+                  data-zoom-caption="After · Redesigned Production View — Aspirational Hero, In-Situ Room Cards & Multi-Select Filters">
+                  <img src="Files/Kajaria/Screens/DECISIONS/Consecutive%20Actions%202.png" alt="After: Redesigned contextual showroom PLP with multi-select filter sidebar" loading="lazy" decoding="async">
+                </button>
+                <div class="cs-compare-panel__head">
+                  <span class="cs-compare-panel__badge">After · Redesigned Production View</span>
+                  <div class="cs-compare-panel__title">Aspirational Hero, In-Situ Room Cards &amp; Multi-Select Filters</div>
+                  <p class="cs-compare-panel__desc">Added category-specific lifestyle banners, room-application thumbnails with 360° and quick-save actions, and a multi-select filter panel built on user-friendly parameters.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="cs-decision__result">
+              <div class="cs-decision__result-label">3 · Measurable Result</div>
+              <p>Catalog Engagement: Average session duration surged 10x (12s → 2 min), category bounce rate dropped by 30%, and repeat browsing retention rose by +25% as buyers effortlessly narrowed 6,000+ SKUs.</p>
+            </div>
+          </article>
+
+          <!-- Decision Story 03 -->
+          <article class="cs-decision" data-compare-group>
+            <span class="cs-eyebrow">
+              <span class="cs-eyebrow__num">Decision Story 03</span>
+              <span>Spatial UX &amp; Visualization</span>
+            </span>
+            <h3 class="cs-decision__title">3. Eliminating Buyer Guesswork with an Accessible, Real-Time Room Visualizer</h3>
+
+            <div class="cs-decision__narrative">
+              <div class="cs-decision__dilemma">
+                <div class="cs-decision__subhead">1 · The Conflict &amp; Dilemma</div>
+                <p>
+                  Choosing tiles online creates severe decision fatigue because flat swatches cannot show how scale, color, or texture behave in a real room. In the legacy experience, the Tile Visualiser was buried inside the corporate "More" dropdown—leaving most shoppers unaware it existed and offering minimal room-testing support.
+                </p>
+              </div>
+
+              <div>
+                <div class="cs-decision__subhead">2 · The Turning Point &amp; Trade-Offs</div>
+                <div class="cs-tradeoffs">
+                  <div class="cs-tradeoff cs-tradeoff--killed">
+                    <div class="cs-tradeoff__tag">Killed Direction</div>
+                    <div class="cs-tradeoff__name">Static Photo Gallery with Fixed Angles</div>
+                    <p>Why rejected: Pre-rendered images alone prevented buyers from testing tiles inside their own homes or customizing installation details like grout color and layout patterns.</p>
+                  </div>
+                  <div class="cs-tradeoff cs-tradeoff--chosen">
+                    <div class="cs-tradeoff__tag">Chosen Strategy</div>
+                    <div class="cs-tradeoff__name">Interactive "View in Room" Studio + Photo Upload</div>
+                    <p>Why it won: Surfaced the visualizer directly from product pages and built an interactive workspace supporting custom room photo uploads, 3D presets (bedroom, living room), live grout/layout controls, and instant enquiry CTAs.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cs-compare-bar">
+              <div class="cs-segmented" role="group" aria-label="Decision 03 comparison view">
+                <button type="button" class="cs-seg-btn" data-compare-mode="before" aria-pressed="false">Before · Legacy</button>
+                <button type="button" class="cs-seg-btn is-active" data-compare-mode="after" aria-pressed="true">After · Redesigned</button>
+                <button type="button" class="cs-seg-btn" data-compare-mode="both" aria-pressed="false">Side by side</button>
+              </div>
+              <span class="cs-zoom-hint">Click any screen to enlarge</span>
+            </div>
+
+            <div class="cs-compare-stage" data-compare-stage>
+              <div class="cs-compare-panel" data-compare-panel="before" hidden>
+                <button
+                  type="button"
+                  class="cs-media-frame cs-media-frame--zoom"
+                  data-zoom-src="Files/Kajaria/Screens/DECISIONS/DECISION-3.png"
+                  data-zoom-alt="Before: Legacy Tile Visualiser buried under corporate More dropdown"
+                  data-zoom-caption="Before · Legacy Broken Baseline — Buried Visualizer & High Imagination Gap">
+                  <img src="Files/Kajaria/Screens/DECISIONS/DECISION-3.png" alt="Before: Legacy Tile Visualiser buried under corporate More dropdown" loading="lazy" decoding="async">
+                </button>
+                <div class="cs-compare-panel__head">
+                  <span class="cs-compare-panel__badge">Before · Legacy Broken Baseline</span>
+                  <div class="cs-compare-panel__title">Buried Visualizer &amp; High Imagination Gap</div>
+                  <p class="cs-compare-panel__desc">The legacy Tile Visualiser was hidden inside the "More" tab alongside investor and corporate links, offering limited functionality and failing to build buyer confidence.</p>
+                </div>
+              </div>
+
+              <div class="cs-compare-panel cs-compare-panel--after" data-compare-panel="after">
+                <button
+                  type="button"
+                  class="cs-media-frame cs-media-frame--zoom"
+                  data-zoom-src="Files/Kajaria/Screens/DECISIONS/Consecutive-Actions-3.png"
+                  data-zoom-alt="After: Interactive View in Room studio with custom upload and 3D presets"
+                  data-zoom-caption="After · Redesigned Production View — Custom Room Upload, 3D Presets & Direct Enquiry">
+                  <img src="Files/Kajaria/Screens/DECISIONS/Consecutive-Actions-3.png" alt="After: Interactive View in Room studio with custom upload and 3D presets" loading="lazy" decoding="async">
+                </button>
+                <div class="cs-compare-panel__head">
+                  <span class="cs-compare-panel__badge">After · Redesigned Production View</span>
+                  <div class="cs-compare-panel__title">Custom Room Upload, 3D Presets &amp; Direct Enquiry</div>
+                  <p class="cs-compare-panel__desc">Built an interactive studio where users upload personal room photos or test 3D presets, toggle wall/floor surfaces, customize grout and layout, save selections, and enquire via Get In Touch.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="cs-decision__result">
+              <div class="cs-decision__result-label">3 · Measurable Result</div>
+              <p>High-Intent Engagement: Making spatial visualization effortless helped drive a 10x increase in average session duration (12s → 2 min) and a +25% lift in repeat retention as users saved room combinations and submitted direct product enquiries.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. Evolution & Iteration Archive (3-Tab Switcher) -->
+    <section id="iterations" class="cs-band-canvas cs-section" aria-labelledby="iterations-title">
+      <div class="cs-container-wide">
+        <div class="cs-section-head">
+          <span class="cs-eyebrow">
+            <span class="cs-eyebrow__num">07</span>
+            <span>Evolution &amp; Iteration Archive</span>
+          </span>
+          <h2 id="iterations-title" class="cs-section-title">Evolution of the Product Detail Page (PDP)</h2>
+          <p class="cs-section-lead">
+            How usability testing with homeowners forced us to strip away first-fold clutter and rebuild the page around progressive disclosure and buying tools.
+          </p>
+        </div>
+
+        <div class="cs-tabs" role="tablist" aria-label="PDP iteration versions" data-iter-tabs>
+          <button type="button" class="cs-tab-btn" role="tab" aria-selected="false" data-iter-target="iter-1" data-iter-status="discarded">
+            <span>Iteration 01 · Discarded</span>
+          </button>
+          <button type="button" class="cs-tab-btn" role="tab" aria-selected="false" data-iter-target="iter-2" data-iter-status="discarded">
+            <span>Iteration 02 · Discarded</span>
+          </button>
+          <button type="button" class="cs-tab-btn is-active" role="tab" aria-selected="true" data-iter-target="iter-3" data-iter-status="production">
+            <span>Iteration 03 · Production</span>
+          </button>
+        </div>
+
+        <!-- Iteration 1 -->
+        <div class="cs-iteration-panel" role="tabpanel" data-iter-panel="iter-1" hidden>
+          <div>
+            <div class="cs-iteration-status">Iteration 1 · Discarded · Spec-Heavy First Fold</div>
+            <h3 class="cs-iteration-title">The Spec-Heavy First Fold</h3>
+            <p class="cs-iteration-desc">
+              Placed the full 7-row technical specification table, sub-brand logos (Eternity / The Ultima), and a scrollable feature carousel directly inside the initial viewport above the primary CTAs.
+            </p>
+            <div class="cs-iteration-callout">
+              <strong>Testing Failure (Early Page Abandonment)</strong>
+              Users felt overwhelmed by the dense wall of specifications right away. Most abandoned the page without scrolling down to explore room applications or interactive tools.
+            </div>
+          </div>
+          <div>
+            <button
+              type="button"
+              class="cs-media-frame cs-media-frame--zoom"
+              data-zoom-src="Files/Kajaria/Screens/Itrations/Itration%2001.png"
+              data-zoom-alt="Iteration 1: Spec-heavy PDP first fold"
+              data-zoom-caption="Iteration 1 — Discarded Spec-Heavy First Fold">
+              <img src="Files/Kajaria/Screens/Itrations/Itration%2001.png" alt="Iteration 1: Spec-heavy PDP first fold" loading="lazy" decoding="async">
+            </button>
+            <div class="cs-media-caption">
+              <span>Iteration 1 — Spec-Heavy First Fold</span>
+              <span class="cs-zoom-hint">Click to enlarge</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Iteration 2 -->
+        <div class="cs-iteration-panel" role="tabpanel" data-iter-panel="iter-2" hidden>
+          <div>
+            <div class="cs-iteration-status">Iteration 2 · Discarded · Competing Hierarchy</div>
+            <h3 class="cs-iteration-title">The Tool-Dominated First Fold</h3>
+            <p class="cs-iteration-desc">
+              Pushed the bulky specification table down to the second fold and introduced a full-width, 5-button utility strip (Try in Room, Tile Visualiser, 360-Degree View, Tile Calculator, Technical Spec) directly beneath the header.
+            </p>
+            <div class="cs-iteration-callout">
+              <strong>Testing Failure (Distracted Focus &amp; CTA Fatigue)</strong>
+              While the layout felt cleaner, the top utility strip hijacked visual hierarchy from the tile itself. Too many competing CTAs above the fold caused users to click prematurely and bounce without properly evaluating the product.
+            </div>
+          </div>
+          <div>
+            <button
+              type="button"
+              class="cs-media-frame cs-media-frame--zoom"
+              data-zoom-src="Files/Kajaria/Screens/Itrations/Itration%2002.png"
+              data-zoom-alt="Iteration 2: Tool-dominated PDP first fold"
+              data-zoom-caption="Iteration 2 — Discarded Tool-Dominated First Fold">
+              <img src="Files/Kajaria/Screens/Itrations/Itration%2002.png" alt="Iteration 2: Tool-dominated PDP first fold" loading="lazy" decoding="async">
+            </button>
+            <div class="cs-media-caption">
+              <span>Iteration 2 — Tool-Dominated First Fold</span>
+              <span class="cs-zoom-hint">Click to enlarge</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Iteration 3 (Final Production) -->
+        <div class="cs-iteration-panel" role="tabpanel" data-iter-panel="iter-3">
+          <div>
+            <div class="cs-iteration-status cs-iteration-status--prod">Iteration 3 · Production · Product-First PDP</div>
+            <h3 class="cs-iteration-title">Product-First Hierarchy with Secondary Utilities</h3>
+            <p class="cs-iteration-desc">
+              Expanded the hero tile imagery, stripped the first fold down to core sizes, finishes, and durability icons, and placed 360-Degree View, View in My Room, and Tile Calculator as subtle secondary triggers directly above the primary Where to Buy CTA.
+            </p>
+            <div class="cs-iteration-callout cs-iteration-callout--prod">
+              <strong>Validated Outcome (Focused Conversion Flow)</strong>
+              Restoring visual dominance to the tile while keeping Where to Buy as the clear primary action eliminated CTA distraction. Buyers evaluated key product details first and used the spatial tools intentionally to confirm their shortlist.
+            </div>
+          </div>
+          <div>
+            <button
+              type="button"
+              class="cs-media-frame cs-media-frame--zoom"
+              data-zoom-src="Files/Kajaria/Screens/Itrations/Final.png"
+              data-zoom-alt="Iteration 3: Final production product-first PDP"
+              data-zoom-caption="Iteration 3 — Production Product-First PDP">
+              <img src="Files/Kajaria/Screens/Itrations/Final.png" alt="Iteration 3: Final production product-first PDP" loading="lazy" decoding="async">
+            </button>
+            <div class="cs-media-caption">
+              <span>Iteration 3 — Production Product-First PDP</span>
+              <span class="cs-zoom-hint">Click to enlarge</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. Design System & Token Architecture -->
+    <section id="design-system" class="cs-band-paper cs-section" aria-labelledby="ds-title">
+      <div class="cs-container-split">
+        <div class="cs-section-head">
+          <span class="cs-eyebrow">
+            <span class="cs-eyebrow__num">08</span>
+            <span>Design System &amp; Token Architecture</span>
+          </span>
+          <h2 id="ds-title" class="cs-section-title">Design System &amp; Token Architecture</h2>
+          <p class="cs-section-lead">
+            Crafted a scalable, dark-obsidian component system to ensure visual consistency across 4,000+ SKUs and flawless handoff to frontend engineers.
+          </p>
+        </div>
+
+        <div class="cs-ds-grid">
+          <div>
+            <span class="cs-eyebrow">Typography Hierarchy</span>
+            <h3 class="cs-ds-col__title">Editorial Elegance meets Data Precision</h3>
+            <p class="cs-ds-col__desc">
+              Pairing Instrument Serif for high-impact editorial storytelling with Inter for precise specifications and tabular numeric data.
+            </p>
+            <div class="cs-type-sample">
+              <div class="cs-type-sample__serif">Instrument Serif</div>
+              <div class="cs-type-sample__meta">Instrument Serif · 64px / 48px Display</div>
+            </div>
+            <div class="cs-type-sample">
+              <div class="cs-type-sample__sans">600 × 1200 mm · Matte Finish · 4 Boxes</div>
+              <div class="cs-type-sample__meta">Inter Regular / Medium / Bold · 18px Body · 13px Captions · Tabular Figures</div>
+            </div>
+          </div>
+
+          <div>
+            <span class="cs-eyebrow">Semantic Color Palette</span>
+            <h3 class="cs-ds-col__title">Dark Canvas Harmony &amp; Accessibility</h3>
+            <p class="cs-ds-col__desc">
+              Engineered an obsidian canvas (#0d0d12) that lets tile product photography radiate without visual competition, meeting WCAG AAA contrast guidelines.
+            </p>
+            <div class="cs-swatches">
+              <div>
+                <div class="cs-swatch__block" style="background-color: #0d0d12;"></div>
+                <div class="cs-swatch__hex">#0d0d12</div>
+                <div class="cs-swatch__role">Canvas</div>
+              </div>
+              <div>
+                <div class="cs-swatch__block" style="background-color: #16161f;"></div>
+                <div class="cs-swatch__hex">#16161f</div>
+                <div class="cs-swatch__role">Elevated</div>
+              </div>
+              <div>
+                <div class="cs-swatch__block" style="background-color: #2227f7;"></div>
+                <div class="cs-swatch__hex">#2227f7</div>
+                <div class="cs-swatch__role">Accent</div>
+              </div>
+              <div>
+                <div class="cs-swatch__block" style="background-color: #ffd628;"></div>
+                <div class="cs-swatch__hex">#ffd628</div>
+                <div class="cs-swatch__role">Alert</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09. Reflections & Future Roadmap -->
+    <section id="reflections" class="cs-band-canvas cs-section" aria-labelledby="reflections-title">
+      <div class="cs-container-split">
+        <div class="cs-section-head">
+          <span class="cs-eyebrow">
+            <span class="cs-eyebrow__num">09</span>
+            <span>Reflections &amp; Future Roadmap</span>
+          </span>
+          <h2 id="reflections-title" class="cs-section-title">Hardest Lessons &amp; What Comes Next</h2>
+          <p class="cs-section-lead">
+            Real design work requires balancing technical constraints with user empathy. Here is what this project taught me and what we would build tomorrow.
+          </p>
+        </div>
+
+        <div class="cs-reflections-grid">
+          <article class="cs-reflection">
+            <div class="cs-reflection__label">The Hardest Lesson Learned</div>
+            <p>
+              <strong>Optimizing for 4G Showroom Conditions:</strong> Even the most beautiful WebGL tile visualizer is useless if the initial 3D bundle exceeds 3MB. Compressing glTF textures and designing graceful 2D offline fallbacks was 50% of the true UX work.
+            </p>
+          </article>
+
+          <article class="cs-reflection">
+            <div class="cs-reflection__label">What I Would Do Differently</div>
+            <p>
+              <strong>Involving Showroom Dealers on Day 1:</strong> We initially conducted research primarily with retail homeowners and architects. Involving franchise dealers earlier would have revealed crucial insights regarding tile shade batch variations weeks ahead of time.
+            </p>
+          </article>
+
+          <article class="cs-reflection">
+            <div class="cs-reflection__label">Grounded V2 Roadmap</div>
+            <p>
+              <strong>1. AI Camera Room Scanner:</strong> Point your camera at an existing floor to detect tile shade and output complementary wall tiles.
+            </p>
+            <p>
+              <strong>2. B2B Contractor Multi-Cart:</strong> Enable architects to manage separate shortlists for multiple ongoing client sites.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Closing Walkthrough CTA -->
+    <section class="cs-walkthrough" aria-labelledby="walkthrough-title">
+      <div class="cs-container-split">
+        <div class="cs-walkthrough__eyebrow">Open for Senior UX &amp; Product Design Roles</div>
+        <h2 id="walkthrough-title" class="cs-walkthrough__title">Interested in the full Figma walk-through?</h2>
+        <p class="cs-walkthrough__desc">
+          I’d love to walk you through the interactive prototype, edge cases, design tokens, and engineering handoff specs in a 15-minute call.
+        </p>
+        <div class="cs-walkthrough__actions">
+          <a href="mailto:Designarbaaz@gmail.com?subject=Kajaria%20Case%20Study%20Walkthrough" class="btn btn--primary btn--hero-cta">
+            <span>Schedule a 15-Min Walkthrough</span>
+            <img src="assets/io/light_right.svg" width="18" height="18" alt="" aria-hidden="true" class="io-icon io-icon--hero">
+          </a>
+          <a href="index.html#kajaria-reveal" class="cs-walkthrough__ghost">Back to All Work</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Full-Viewport Poster Footer (Matching Homepage) -->
+  <footer id="contact" class="poster-footer">
+    <div class="poster-footer__wrap">
+      <div class="poster-footer__main">
+        <!-- Eyebrow -->
+        <div class="poster-footer__head">
+          <span class="poster-footer__eyebrow">CONTACT ME</span>
+        </div>
+
+        <!-- Monumental Center Headline -->
+        <h2 class="poster-footer__wordmark">LET'S BUILD<br>EFFORTLESS UX</h2>
+
+        <!-- Description Copy -->
+        <div class="poster-footer__copy">
+          <p class="poster-footer__desc">
+            Always up for a good conversation — whether it's a sharp product idea, a tricky UX puzzle, or just trading design notes.
+          </p>
+        </div>
+
+        <!-- Big Direct Email (mailto) + Solid Coral Rounded CTA -->
+        <div class="poster-footer__direct">
+          <a href="mailto:Designarbaaz@gmail.com" class="poster-footer__email-big">Designarbaaz@gmail.com</a>
+          <a href="#contact" class="btn btn--primary btn--hero-cta poster-footer__msg-btn" data-form-pending target="_blank" rel="noopener">
+            <span>SEND A MESSAGE</span>
+            <img src="assets/io/light_right.svg" width="18" height="18" alt="" aria-hidden="true" class="io-icon io-icon--hero poster-footer__msg-arrow">
+          </a>
+        </div>
+
+        <!-- Draggable Lightweight Physics CTA Pills -->
+        <div id="pill-arena" class="pill-arena" aria-label="Interactive links — drag and toss or click to open">
+          <a href="https://www.linkedin.com/in/designarbaaz/" class="footer-pill" data-pill draggable="false" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.behance.net/Designarbaaz" class="footer-pill" data-pill draggable="false" target="_blank" rel="noopener">Behance</a>
+          <button type="button" class="footer-pill" data-pill data-copy-email="Designarbaaz@gmail.com">Email</button>
+          <a href="Files/Md%20Arbaz%20-%20CV2026.pdf" class="footer-pill" data-pill draggable="false" target="_blank" rel="noopener">Download CV</a>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="poster-footer__bottom poster-footer__bottom--simple">
+        <div class="poster-bottom__center">
+          <span>© 2026 Md Arbaaz · New Delhi · India</span>
+          <span>Designed with intent. Vibe-coded with Antigravity.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Click-to-Enlarge Lightbox -->
+  <div id="cs-lightbox" class="cs-lightbox" role="dialog" aria-modal="true" aria-label="Full-size screen preview" hidden>
+    <div class="cs-lightbox__bar">
+      <span class="cs-lightbox__caption" data-lightbox-caption></span>
+      <button type="button" class="cs-lightbox__close" data-lightbox-close aria-label="Close full-size preview">Close</button>
+    </div>
+    <div class="cs-lightbox__stage" data-lightbox-stage>
+      <img src="" alt="" class="cs-lightbox__img" data-lightbox-img>
+    </div>
+  </div>
+
+  <div id="ds-toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
