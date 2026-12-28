@@ -476,7 +476,16 @@
 
     function updateStatementScroll() {
       scRaf = null;
-      if (prefersReducedMotion.matches) return;
+      if (prefersReducedMotion.matches || window.innerWidth <= 640) {
+        statementLayer.style.opacity = '';
+        statementLayer.style.transform = '';
+        deckCards.forEach((card) => {
+          card.style.transform = '';
+          card.style.opacity = '';
+          card.classList.add('is-active');
+        });
+        return;
+      }
 
       const rect = showcaseEl.getBoundingClientRect();
       const pin = showcaseEl.querySelector('.statement-pin');
@@ -526,7 +535,7 @@
     document.querySelectorAll('[data-scroll-card]').forEach((link) => {
       link.addEventListener('click', (event) => {
         const cardIndex = parseInt(link.getAttribute('data-scroll-card') || '0', 10);
-        if (prefersReducedMotion.matches) return;
+        if (prefersReducedMotion.matches || window.innerWidth <= 640) return;
         event.preventDefault();
 
         const pin = showcaseEl.querySelector('.statement-pin');

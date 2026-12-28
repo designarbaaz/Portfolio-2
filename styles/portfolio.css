@@ -1565,8 +1565,56 @@ body.is-loading .hero-char {
 }
 
 @media (max-width: 640px) {
+  /* 2. Tighter "Good Design, Made Easy" section & 3. Normal vertical card scroll (no stacking) */
+  .statement-showcase {
+    height: auto;
+  }
+  .statement-pin {
+    position: relative;
+    top: 0;
+    height: auto;
+    flex-direction: column;
+    gap: var(--space-10);
+    padding-bottom: var(--space-8);
+    overflow: visible;
+  }
+  .statement-section,
+  .kajaria-reveal {
+    position: relative;
+    inset: auto;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto;
+  }
+  .statement-section {
+    flex-direction: column;
+    padding-block: 44px 36px;
+  }
+  .thinking-divider__img {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    height: 118px;
+    margin: 0 auto 14px;
+  }
+  .kajaria-reveal {
+    padding-block: 0;
+  }
+
+  /* 4. Smaller, subtler ground separator illustration */
+  .section-separator {
+    padding-block: 12px 20px;
+    margin-top: 0;
+  }
+  .section-separator__img {
+    width: clamp(136px, 42vw, 180px);
+  }
+
+  /* 5. Looser line-height on dense About Me headline */
   .about-statement {
     font-size: clamp(1.5rem, 6vw, 1.95rem);
+    line-height: 1.24;
   }
   .about-stat__num {
     font-size: 2rem;
@@ -1576,6 +1624,26 @@ body.is-loading .hero-char {
   }
   .statement-scribble--right {
     display: none;
+  }
+
+  /* 6. Closer gallery cards & reduced top-bottom randomization */
+  .lifestyle-rail {
+    padding: 56px 24px 64px;
+  }
+  .life-print--one   { width: 170px; margin-left: 0;    transform: translateY(-10px) rotate(-3.2deg); }
+  .life-print--two   { width: 146px; margin-left: -10px; transform: translateY(14px) rotate(2.6deg); }
+  .life-print--three { width: 184px; margin-left: 12px;  transform: translateY(-8px) rotate(-1.6deg); }
+  .life-print--four  { width: 152px; margin-left: -8px;  transform: translateY(16px) rotate(2.8deg); }
+  .life-print--five  { width: 170px; margin-left: 14px;  transform: translateY(-14px) rotate(-2.4deg); }
+  .life-print--six   { width: 148px; margin-left: -8px;  transform: translateY(10px) rotate(2deg); }
+  .life-print--seven { width: 196px; margin-left: 12px;  transform: translateY(-10px) rotate(-2deg); }
+  .life-print--eight { width: 208px; margin-left: 12px;  transform: translateY(12px) rotate(1.8deg); }
+  .life-print--nine  { width: 154px; margin-left: -8px;  transform: translateY(-12px) rotate(2.4deg); }
+  .life-print--ten   { width: 188px; margin-left: 10px;  transform: translateY(-6px) rotate(-1.8deg); }
+
+  /* 7. More breathing room between footer email and Send a Message CTA */
+  .poster-footer__direct {
+    gap: 22px;
   }
   .poster-footer__wordmark {
     font-size: clamp(2.1rem, 10.5vw, 3.25rem);
