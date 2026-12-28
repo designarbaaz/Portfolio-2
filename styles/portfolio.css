@@ -589,6 +589,7 @@ body.is-loading .hero-char {
   font-weight: 700;
   line-height: 1.06;
   letter-spacing: -0.045em;
+  text-transform: uppercase;
   color: var(--ink-primary);
   text-align: center;
   display: flex;
@@ -762,7 +763,7 @@ body.is-loading .hero-char {
   filter: contrast(1.12) brightness(1.04);
 }
 
-/* --- About Section (Centered Pinned Scroll-Scrubbed Statement + Metrics + Tool Marquee) --- */
+/* --- About Section (Pinned Scroll-Scrubbed Statement + Metrics) --- */
 .about-track {
   position: relative;
   height: 230vh;
@@ -1255,12 +1256,6 @@ body.is-loading .hero-char {
   gap: var(--space-3);
 }
 
-.poster-footer__mark {
-  width: 36px;
-  height: 36px;
-  color: var(--surface-paper);
-}
-
 .poster-footer__eyebrow {
   font-family: var(--font-sans);
   font-size: var(--text-label);
@@ -1300,7 +1295,7 @@ body.is-loading .hero-char {
   color: rgba(255, 255, 255, 0.9);
 }
 
-/* Big Direct Email (mailto) + Solid Cobalt Rounded CTA */
+/* Big Direct Email (mailto) + Solid Coral Rounded CTA */
 .poster-footer__direct {
   display: flex;
   flex-direction: column;

@@ -549,17 +549,17 @@
       const head = progress * (totalChars + waveWidth * 1.4) - waveWidth * 0.4;
 
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      const baseR = isDark ? 242 : 17;
-      const baseG = isDark ? 242 : 17;
-      const baseB = isDark ? 239 : 17;
+      const baseR = isDark ? 242 : 79;
+      const baseG = isDark ? 242 : 0;
+      const baseB = isDark ? 239 : 37;
       const baseA = isDark ? 0.2 : 0.16;
-      const accR = 249;
-      const accG = 92;
-      const accB = 75;
-      const settledColor = isDark ? '#f2f2ef' : '#111111';
+      const accR = 255;
+      const accG = 91;
+      const accB = 77;
+      const settledColor = isDark ? '#f2f2ef' : '#4f0025';
 
       charEls.forEach((el, idx) => {
-        const dist = idx - head; // >0 = ahead (dim), ~0 = crest (Cobalt), <0 = settled (Ink)
+        const dist = idx - head; // >0 = ahead (dim), ~0 = crest (Coral), <0 = settled (Ink)
         let color;
         let ty;
         let scale;
@@ -570,7 +570,7 @@
           ty = 12;
           scale = 0.96;
         } else if (dist >= 0) {
-          // Rising into Cobalt Blue crest (no tilt)
+          // Rising into Coral (#FF5B4D) crest (no tilt)
           const t = 1 - dist / waveWidth;
           const ease = t * t;
           const r = mixChannel(baseR, accR, ease);
@@ -581,7 +581,7 @@
           ty = 12 - 14 * ease;
           scale = 0.96 + 0.08 * ease;
         } else if (dist >= -waveWidth) {
-          // Settling from Cobalt Blue crest into crisp Ink, no tilt
+          // Settling from Coral (#FF5B4D) crest into crisp Ink, no tilt
           const t = Math.abs(dist) / waveWidth;
           const ease = 1 - Math.pow(1 - t, 1.8);
           const r = mixChannel(accR, baseR, ease);

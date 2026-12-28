@@ -10,28 +10,28 @@
    ========================================================================== */
 
 :root {
-  /* --- Surfaces (Light Theme Stepping) --- */
+  /* --- Surfaces (Locked Palette: Cool Stone + Deep Burgundy + Vibrant Coral) --- */
   --surface-canvas: #dedede;        /* Cool Neutral Stone backdrop */
   --surface-paper: #ffffff;         /* Crisp White sheets & cards */
-  --surface-muted: #e3e3df;         /* Structural inset & hover stone */
-  --surface-tint: #e4ded2;          /* Warm Sand spotlight band */
+  --surface-muted: #f7e4ea;         /* Structural inset & hover blush */
+  --surface-tint: #f5dbe3;          /* Warm Rose spotlight band */
 
   /* --- Ink & Typography Colors --- */
-  --ink-primary: #111111;           /* Deep Ink Black (headings, primary text) */
-  --ink-secondary: #434340;         /* Charcoal Slate (body copy) */
-  --ink-muted: #676762;             /* Ash Gray (eyebrows, dates, metadata) */
-  --ink-on-accent: #ffffff;         /* Pure White on Coral / Ink */
+  --ink-primary: #4f0025;           /* Deep Burgundy (headings, primary text) */
+  --ink-secondary: #6e2d4b;         /* Plum Slate (body copy) */
+  --ink-muted: #8f5c73;             /* Dusty Rose (eyebrows, dates, metadata) */
+  --ink-on-accent: #ffffff;         /* Pure White on Coral / Burgundy */
 
   /* --- Brand & Spot Accents --- */
-  --accent-primary: #f95c4b;        /* Signal Coral (primary CTA & hero) */
-  --accent-primary-hover: #e04433;  /* Deep Coral (hover / active state) */
-  --accent-primary-soft: #fde3df;   /* Coral Wash (active tag / indicator) */
-  --accent-doodle: #f5b700;         /* Warm Signal Amber (strictly for doodle contrast) */
+  --accent-primary: #ff5b4d;        /* Vibrant Coral (primary CTA & hero) */
+  --accent-primary-hover: #e64538;  /* Deep Coral (hover / active state) */
+  --accent-primary-soft: #ffdfdc;   /* Coral Wash (active tag / indicator) */
+  --accent-doodle: #ff5b4d;         /* Coral doodle contrast */
 
   /* --- Button & Tag Borders Only --- */
-  --border-hairline: #d4d4ce;       /* Tag & ghost-button border */
-  --border-strong: #111111;         /* Secondary-button & strong tag border */
-  --border-tint: #cec5b4;           /* Subtle tag border on Warm Sand */
+  --border-hairline: #ebd1da;       /* Tag & ghost-button border */
+  --border-strong: #4f0025;         /* Secondary-button & strong tag border */
+  --border-tint: #e4c2cd;           /* Subtle tag border on Warm Rose */
 
   /* --- Status Colors (Accessible Light-Mode Utility) --- */
   --status-success: #0d7a47;
@@ -114,8 +114,8 @@
   --ink-muted: #8f8f88;
   --ink-on-accent: #ffffff;
 
-  --accent-primary: #f95c4b;
-  --accent-primary-hover: #e04433;
+  --accent-primary: #ff5b4d;
+  --accent-primary-hover: #ff7366;
   --accent-primary-soft: #45201c;
 
   --border-hairline: #2c2c29;
