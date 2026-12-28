@@ -20,12 +20,12 @@
   --ink-primary: #111111;           /* Deep Ink Black (headings, primary text) */
   --ink-secondary: #434340;         /* Charcoal Slate (body copy) */
   --ink-muted: #676762;             /* Ash Gray (eyebrows, dates, metadata) */
-  --ink-on-accent: #ffffff;         /* Pure White on Electric Cobalt / Ink */
+  --ink-on-accent: #ffffff;         /* Pure White on Coral / Ink */
 
   /* --- Brand & Spot Accents --- */
-  --accent-primary: #0b3dff;        /* Electric Cobalt Blue (primary CTA & hero) */
-  --accent-primary-hover: #072cc4;  /* Deep Cobalt (hover / active state) */
-  --accent-primary-soft: #d6e2ff;   /* Cobalt Wash (active tag / indicator) */
+  --accent-primary: #f95c4b;        /* Signal Coral (primary CTA & hero) */
+  --accent-primary-hover: #e04433;  /* Deep Coral (hover / active state) */
+  --accent-primary-soft: #fde3df;   /* Coral Wash (active tag / indicator) */
   --accent-doodle: #f5b700;         /* Warm Signal Amber (strictly for doodle contrast) */
 
   /* --- Button & Tag Borders Only --- */
@@ -114,9 +114,9 @@
   --ink-muted: #8f8f88;
   --ink-on-accent: #ffffff;
 
-  --accent-primary: #4d73ff;
-  --accent-primary-hover: #355ef5;
-  --accent-primary-soft: #1a244d;
+  --accent-primary: #f95c4b;
+  --accent-primary-hover: #e04433;
+  --accent-primary-soft: #45201c;
 
   --border-hairline: #2c2c29;
   --border-strong: #f2f2ef;

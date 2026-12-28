@@ -19,7 +19,15 @@
   </script>
   <script src="scripts/design-system.js" defer></script>
 </head>
-<body>
+<body class="is-loading">
+
+  <!-- 0. Minimal 3-Second Curtain Loader -->
+  <div id="page-loader" class="page-loader" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <div class="page-loader__scribble" aria-hidden="true">
+      <video src="assets/scribble.mp4" autoplay loop muted playsinline preload="auto"></video>
+    </div>
+    <span class="page-loader__text">Glad you’re here.</span>
+  </div>
 
   <!-- Top Navigation: Email (no copy badge) | ARBAAZ (hidden at top, docks on scroll) | Links -->
   <header class="site-header">

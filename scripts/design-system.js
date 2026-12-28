@@ -5,6 +5,40 @@
    ========================================================================== */
 
 (() => {
+  // 00. Minimal 3-Second Curtain Loader (Slides Up Smoothly)
+  const pageLoader = document.getElementById('page-loader');
+  if (pageLoader) {
+    const startTime = performance.now();
+    const minDuration = 3000;
+    let dismissed = false;
+
+    const dismissLoader = () => {
+      if (dismissed) return;
+      dismissed = true;
+      pageLoader.classList.add('is-done');
+      document.body.classList.remove('is-loading');
+      window.setTimeout(() => {
+        const vid = pageLoader.querySelector('video');
+        if (vid) vid.pause();
+        pageLoader.style.display = 'none';
+      }, 900);
+    };
+
+    const scheduleDismiss = () => {
+      const elapsed = performance.now() - startTime;
+      const wait = Math.max(0, minDuration - elapsed);
+      window.setTimeout(dismissLoader, wait);
+    };
+
+    if (document.readyState === 'complete') {
+      scheduleDismiss();
+    } else {
+      window.addEventListener('load', scheduleDismiss, { once: true });
+      // Safety fallback in case a slow media asset delays window.load
+      window.setTimeout(dismissLoader, 5000);
+    }
+  }
+
   const toastEl = document.getElementById('ds-toast');
   let toastTimer = null;
 
@@ -519,9 +553,9 @@
       const baseG = isDark ? 242 : 17;
       const baseB = isDark ? 239 : 17;
       const baseA = isDark ? 0.2 : 0.16;
-      const accR = isDark ? 77 : 11;
-      const accG = isDark ? 115 : 61;
-      const accB = isDark ? 255 : 255;
+      const accR = 249;
+      const accG = 92;
+      const accB = 75;
       const settledColor = isDark ? '#f2f2ef' : '#111111';
 
       charEls.forEach((el, idx) => {
