@@ -1486,12 +1486,90 @@ body.is-loading .hero-char {
   }
 }
 
-@media (max-width: 640px) {
-  .about-track {
-    height: 190vh;
+@media (max-width: 768px) {
+  /* Borderless, larger, tighter client logos on mobile for crisp legibility */
+  .worked-with__rails {
+    gap: 22px;
   }
+  .worked-with__row {
+    gap: 24px;
+  }
+  .client-pill {
+    height: auto;
+    padding: 4px 2px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .client-pill:hover {
+    background: transparent;
+  }
+  .client-pill img {
+    height: 34px;
+    max-width: 120px;
+  }
+  .client-pill:hover img {
+    filter: brightness(0);
+  }
+  [data-theme="dark"] .client-pill:hover img {
+    filter: brightness(0) invert(1);
+  }
+
+  /* Move ground separator illustration higher right under Featured Projects */
+  .section-separator {
+    padding-top: 0;
+    padding-bottom: var(--space-3);
+    margin-top: -18px;
+  }
+  .section-separator__img {
+    width: clamp(200px, 68vw, 300px);
+  }
+
+  /* Prevent About stats from clipping on short mobile screens & keep scribble clear of text */
+  .about-track {
+    height: auto;
+    min-height: 150vh;
+  }
+  .about-pin {
+    height: auto;
+    min-height: calc(100svh - 61px);
+    padding-block: var(--space-12) var(--space-10);
+    overflow: visible;
+  }
+  .about-scribble--top {
+    top: 24px;
+    right: 20px;
+    width: 36px;
+  }
+  .about-scribble--bottom {
+    display: none;
+  }
+
+  /* Compact lifestyle gallery cards & generous left padding so captions never clip */
+  .lifestyle-rail {
+    padding: 80px 32px 84px;
+  }
+  .life-print--one   { width: 176px; margin-left: 0; }
+  .life-print--two   { width: 144px; margin-left: -18px; }
+  .life-print--three { width: 196px; margin-left: 28px; }
+  .life-print--four  { width: 152px; margin-left: -14px; }
+  .life-print--five  { width: 174px; margin-left: 32px; }
+  .life-print--six   { width: 146px; margin-left: -12px; }
+  .life-print--seven { width: 210px; margin-left: 26px; }
+  .life-print--eight { width: 224px; margin-left: 28px; }
+  .life-print--nine  { width: 156px; margin-left: -14px; }
+  .life-print--ten   { width: 198px; margin-left: 24px; }
+  .life-note--one {
+    left: 2px;
+  }
+}
+
+@media (max-width: 640px) {
   .about-statement {
     font-size: clamp(1.5rem, 6vw, 1.95rem);
+  }
+  .about-stat__num {
+    font-size: 2rem;
   }
   .hero-wordmark {
     font-size: 20.5vw;
@@ -1499,11 +1577,12 @@ body.is-loading .hero-char {
   .statement-scribble--right {
     display: none;
   }
-  .about-scribble--bottom {
-    display: none;
-  }
   .poster-footer__wordmark {
     font-size: clamp(2.1rem, 10.5vw, 3.25rem);
+  }
+  .poster-footer__email-big {
+    font-size: clamp(1.1rem, 5.2vw, 1.5rem);
+    word-break: break-word;
   }
   .poster-footer__bottom {
     grid-template-columns: 1fr;
@@ -1519,6 +1598,14 @@ body.is-loading .hero-char {
   .poster-bottom__center {
     flex-direction: column;
     gap: var(--space-1);
+  }
+  .pill-arena {
+    height: 180px;
+  }
+  .footer-pill {
+    height: 46px;
+    padding: 0 22px;
+    font-size: 1rem;
   }
 }
 

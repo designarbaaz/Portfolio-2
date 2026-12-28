@@ -82,7 +82,31 @@
     }
   }
 
-  // 0. Minimal Light / Dark Mode Switcher (Light Mode Default)
+  // 0. Minimal Light / Dark Mode Switcher (Light Mode Default) + Mobile Hamburger Menu
+  const menuToggle = document.querySelector('[data-menu-toggle]');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  if (menuToggle && mobileMenu) {
+    const closeMenu = () => {
+      menuToggle.setAttribute('aria-expanded', 'false');
+      mobileMenu.hidden = true;
+    };
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      mobileMenu.hidden = isOpen;
+    });
+
+    mobileMenu.querySelectorAll('a, button').forEach((item) => {
+      item.addEventListener('click', closeMenu);
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) closeMenu();
+    }, { passive: true });
+  }
+
   const themeToggles = document.querySelectorAll('[data-theme-toggle]');
   let onThemeChangeCallbacks = [];
 

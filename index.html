@@ -14,7 +14,7 @@
       try {
         var t = localStorage.getItem('arbaaz-theme');
         if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-        if (/^((?!chrome|android).)*safari/i.test(navigator.userAgent)) {
+        if (!window.chrome && /^((?!chrome|crios|android).)*safari/i.test(navigator.userAgent)) {
           document.documentElement.classList.add('is-safari');
         }
       } catch (e) {}
@@ -46,9 +46,17 @@
       </a>
 
       <nav class="site-header__nav" aria-label="Primary Portfolio Navigation">
-        <a href="#about" class="nav-link">ABOUT ME</a>
-        <a href="#kajaria-reveal" class="nav-link" data-scroll-card="0">WORK</a>
-        <a href="#contact" class="nav-link">CONTACT ME</a>
+        <a href="#about" class="nav-link nav-link--desktop">ABOUT ME</a>
+        <a href="#kajaria-reveal" class="nav-link nav-link--desktop" data-scroll-card="0">WORK</a>
+        <a href="#contact" class="nav-link nav-link--desktop">CONTACT ME</a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu">
+          <svg class="menu-toggle__open" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg class="menu-toggle__close" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
         <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Toggle light / dark mode">
           <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -59,6 +67,16 @@
           </svg>
         </button>
       </nav>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <div class="container mobile-menu__inner">
+        <a href="#about" class="mobile-menu__link">ABOUT ME</a>
+        <a href="#kajaria-reveal" class="mobile-menu__link" data-scroll-card="0">WORK</a>
+        <a href="#contact" class="mobile-menu__link">CONTACT ME</a>
+        <button type="button" class="mobile-menu__email" data-copy-email="Designarbaaz@gmail.com">DESIGNARBAAZ@GMAIL.COM</button>
+      </div>
     </div>
   </header>
 
