@@ -392,23 +392,47 @@
     }, { passive: true });
   }
 
-  // 9. Pause Offscreen Looping Videos for CPU & Battery Efficiency
+  // 9. Safari-Safe Autoplay & Pause Offscreen Looping Videos
   const autoVideos = document.querySelectorAll('video[autoplay]');
-  if (autoVideos.length && 'IntersectionObserver' in window) {
-    const videoObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const vid = entry.target;
-          if (entry.isIntersecting) {
-            vid.play().catch(() => {});
-          } else {
-            vid.pause();
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    autoVideos.forEach((v) => videoObserver.observe(v));
+  if (autoVideos.length) {
+    const primeVideo = (vid) => {
+      vid.muted = true;
+      vid.defaultMuted = true;
+      vid.playsInline = true;
+      vid.setAttribute('muted', '');
+      vid.setAttribute('playsinline', '');
+      vid.setAttribute('webkit-playsinline', '');
+      const p = vid.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    };
+
+    autoVideos.forEach(primeVideo);
+
+    // Retry once on first gesture in case Safari Low Power Mode deferred initial autoplay
+    const unlockVideos = () => {
+      autoVideos.forEach((vid) => {
+        if (vid.paused) primeVideo(vid);
+      });
+    };
+    window.addEventListener('pointerdown', unlockVideos, { once: true, passive: true });
+    window.addEventListener('touchstart', unlockVideos, { once: true, passive: true });
+
+    if ('IntersectionObserver' in window) {
+      const videoObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const vid = entry.target;
+            if (entry.isIntersecting) {
+              primeVideo(vid);
+            } else {
+              vid.pause();
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      autoVideos.forEach((v) => videoObserver.observe(v));
+    }
   }
 
   // 10. Pinned Statement -> 3-Card Stacked Parallax Deck Scroll Choreography

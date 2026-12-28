@@ -14,6 +14,9 @@
       try {
         var t = localStorage.getItem('arbaaz-theme');
         if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        if (/^((?!chrome|android).)*safari/i.test(navigator.userAgent)) {
+          document.documentElement.classList.add('is-safari');
+        }
       } catch (e) {}
     })();
   </script>
@@ -24,7 +27,7 @@
   <!-- 0. Minimal 3-Second Curtain Loader -->
   <div id="page-loader" class="page-loader" role="status" aria-live="polite" aria-label="Loading portfolio">
     <div class="page-loader__scribble" aria-hidden="true">
-      <video src="assets/scribble.mp4" autoplay loop muted playsinline preload="auto"></video>
+      <video src="assets/scribble.mp4" autoplay loop muted playsinline webkit-playsinline disableRemotePlayback preload="auto"></video>
     </div>
     <span class="page-loader__text">Glad you’re here.</span>
   </div>
@@ -84,10 +87,10 @@
 
       <div id="hero-stage" class="hero-stage">
         <div class="hero-scribble hero-scribble--one" aria-hidden="true">
-          <video src="assets/scribble.mp4" autoplay loop muted playsinline preload="auto"></video>
+          <video src="assets/scribble.mp4" autoplay loop muted playsinline webkit-playsinline disableRemotePlayback preload="auto"></video>
         </div>
         <div class="hero-scribble hero-scribble--two" aria-hidden="true">
-          <video src="assets/scribble.mp4" autoplay loop muted playsinline preload="auto"></video>
+          <video src="assets/scribble.mp4" autoplay loop muted playsinline webkit-playsinline disableRemotePlayback preload="auto"></video>
         </div>
         <div class="hero-art">
           <video
@@ -96,6 +99,8 @@
             loop
             muted
             playsinline
+            webkit-playsinline
+            disableRemotePlayback
             preload="auto"
             aria-label="Hand-drawn line art character waving hello">
           </video>
@@ -144,10 +149,10 @@
         <div id="statement" class="statement-section">
           <img src="assets/enjoying-music.gif" alt="" aria-hidden="true" class="thinking-divider__img" width="360" height="640" loading="lazy" decoding="async">
           <div class="statement-scribble statement-scribble--left" aria-hidden="true">
-            <video src="assets/scribble.mp4" autoplay loop muted playsinline preload="auto"></video>
+            <video src="assets/scribble.mp4" autoplay loop muted playsinline webkit-playsinline disableRemotePlayback preload="auto"></video>
           </div>
           <div class="statement-scribble statement-scribble--right" aria-hidden="true">
-            <video src="assets/scribble.mp4" autoplay loop muted playsinline preload="auto"></video>
+            <video src="assets/scribble.mp4" autoplay loop muted playsinline webkit-playsinline disableRemotePlayback preload="auto"></video>
           </div>
           <div class="container statement-wrap">
             <h2 id="statement-kinetic" class="statement-text is-playing" aria-label="Good Design, Made Easy">
@@ -187,6 +192,8 @@
                     loop
                     muted
                     playsinline
+                    webkit-playsinline
+                    disableRemotePlayback
                     preload="auto"
                     aria-label="Kajaria Ceramics case study preview video">
                   </video>
@@ -212,6 +219,8 @@
                     loop
                     muted
                     playsinline
+                    webkit-playsinline
+                    disableRemotePlayback
                     preload="metadata"
                     aria-label="Case study preview video placeholder 2">
                   </video>
@@ -237,6 +246,8 @@
                     loop
                     muted
                     playsinline
+                    webkit-playsinline
+                    disableRemotePlayback
                     preload="metadata"
                     aria-label="Case study preview video placeholder 3">
                   </video>
@@ -261,10 +272,10 @@
     <section id="about" class="band-canvas about-track">
       <div class="about-pin">
         <div class="about-scribble about-scribble--top" aria-hidden="true">
-          <video src="assets/scribble.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          <video src="assets/scribble.mp4" autoplay loop muted playsinline webkit-playsinline disableRemotePlayback preload="metadata"></video>
         </div>
         <div class="about-scribble about-scribble--bottom" aria-hidden="true">
-          <video src="assets/scribble.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          <video src="assets/scribble.mp4" autoplay loop muted playsinline webkit-playsinline disableRemotePlayback preload="metadata"></video>
         </div>
         <div class="container about-stack">
           <div class="about-side__meta">

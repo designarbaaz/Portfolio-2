@@ -12,6 +12,18 @@ body.is-loading {
   overflow: hidden;
 }
 
+/* Hide Safari/iOS native autoplay play-button overlays on decorative videos */
+video::-webkit-media-controls,
+video::-webkit-media-controls-panel,
+video::-webkit-media-controls-play-button,
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 /* --- 0. Minimal 3-Second Curtain Loader --- */
 .page-loader {
   position: fixed;
@@ -45,7 +57,6 @@ body.is-loading {
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: contrast(1.08) brightness(1.02);
 }
 
 .page-loader__text {
@@ -125,6 +136,7 @@ body.is-loading {
 /* Lower Stage Holding Monumental Stretched ARBAAZ Wordmark */
 .hero-stage {
   position: relative;
+  background-color: var(--surface-canvas);
   padding-top: clamp(8px, 1.5vh, 16px);
   padding-bottom: clamp(12px, 2vh, 20px);
   padding-inline: clamp(16px, 2.5vw, 36px);
@@ -140,7 +152,6 @@ body.is-loading {
   position: absolute;
   aspect-ratio: 1 / 1;
   pointer-events: none;
-  z-index: 2;
   mix-blend-mode: multiply;
 }
 
@@ -149,7 +160,6 @@ body.is-loading {
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: contrast(1.08) brightness(1.02);
 }
 
 .hero-scribble--one {
@@ -157,7 +167,6 @@ body.is-loading {
   top: 12%;
   width: clamp(42px, 5vw, 72px);
   transform: rotate(-16deg);
-  opacity: 0.88;
 }
 
 .hero-scribble--two {
@@ -165,7 +174,6 @@ body.is-loading {
   top: -2%;
   width: clamp(38px, 4.4vw, 64px);
   transform: rotate(22deg) scaleX(-1);
-  opacity: 0.88;
 }
 
 .hero-art {
@@ -173,7 +181,7 @@ body.is-loading {
   aspect-ratio: 16 / 9;
   display: block;
   margin-inline: auto;
-  overflow: hidden;
+  mix-blend-mode: multiply;
 }
 
 .hero-art video {
@@ -181,8 +189,6 @@ body.is-loading {
   height: 100%;
   object-fit: cover;
   display: block;
-  mix-blend-mode: multiply;
-  filter: contrast(1.08) brightness(1.02);
 }
 
 .hero-wordmark {
@@ -357,9 +363,7 @@ body.is-loading .hero-char {
   width: auto;
   display: block;
   pointer-events: none;
-  z-index: 1;
   mix-blend-mode: multiply;
-  filter: contrast(1.08) brightness(1.02);
 }
 
 /* --- 2. Pinned Statement -> Stacked Parallax Case Study Deck (3 Cards) --- */
@@ -548,7 +552,6 @@ body.is-loading .hero-char {
   position: absolute;
   aspect-ratio: 1 / 1;
   pointer-events: none;
-  z-index: 1;
   mix-blend-mode: multiply;
 }
 
@@ -557,7 +560,6 @@ body.is-loading .hero-char {
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: contrast(1.08) brightness(1.02);
 }
 
 .statement-scribble--left {
@@ -565,7 +567,6 @@ body.is-loading .hero-char {
   top: 18%;
   width: clamp(40px, 4.6vw, 68px);
   transform: rotate(-18deg);
-  opacity: 0.88;
 }
 
 .statement-scribble--right {
@@ -573,7 +574,6 @@ body.is-loading .hero-char {
   bottom: 16%;
   width: clamp(34px, 4vw, 58px);
   transform: rotate(26deg) scaleX(-1);
-  opacity: 0.88;
 }
 
 .statement-wrap {
@@ -760,7 +760,6 @@ body.is-loading .hero-char {
   height: auto;
   display: block;
   mix-blend-mode: multiply;
-  filter: contrast(1.12) brightness(1.04);
 }
 
 /* --- About Section (Pinned Scroll-Scrubbed Statement + Metrics) --- */
@@ -795,7 +794,6 @@ body.is-loading .hero-char {
   position: absolute;
   aspect-ratio: 1 / 1;
   pointer-events: none;
-  z-index: 1;
   mix-blend-mode: multiply;
 }
 
@@ -804,7 +802,6 @@ body.is-loading .hero-char {
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: contrast(1.08) brightness(1.02);
 }
 
 .about-scribble--top {
@@ -812,7 +809,6 @@ body.is-loading .hero-char {
   top: 13%;
   width: clamp(38px, 4.2vw, 62px);
   transform: rotate(16deg);
-  opacity: 0.88;
 }
 
 .about-scribble--bottom {
@@ -820,7 +816,6 @@ body.is-loading .hero-char {
   bottom: 9%;
   width: clamp(32px, 3.6vw, 52px);
   transform: rotate(-22deg) scaleX(-1);
-  opacity: 0.88;
 }
 
 .about-side__meta {
@@ -1213,7 +1208,7 @@ body.is-loading .hero-char {
   width: auto;
   display: block;
   mix-blend-mode: multiply;
-  filter: grayscale(1) contrast(1.08) brightness(1.02);
+  filter: grayscale(1);
 }
 
 /* --- Full-Viewport Poster Footer (Freshman.tv Layout & Micro-Interactions) --- */
@@ -1527,6 +1522,22 @@ body.is-loading .hero-char {
   }
 }
 
+/* Non-Safari browsers (Chrome, Edge, Firefox) get crisp contrast/brightness boost
+   for pure-white blend backgrounds; Safari skips filter in Light mode to avoid WebKit box bug. */
+html:not(.is-safari):not([data-theme="dark"]) .page-loader__scribble,
+html:not(.is-safari):not([data-theme="dark"]) .hero-scribble,
+html:not(.is-safari):not([data-theme="dark"]) .hero-art,
+html:not(.is-safari):not([data-theme="dark"]) .statement-scribble,
+html:not(.is-safari):not([data-theme="dark"]) .about-scribble,
+html:not(.is-safari):not([data-theme="dark"]) .thinking-divider__img,
+html:not(.is-safari):not([data-theme="dark"]) .section-separator__img {
+  filter: contrast(1.08) brightness(1.02);
+}
+
+html:not(.is-safari):not([data-theme="dark"]) .lifestyle-thinking__img {
+  filter: grayscale(1) contrast(1.08) brightness(1.02);
+}
+
 /* --- Dark Mode Media, Icons & Poster Footer Overrides --- */
 [data-theme="dark"] .hero-art,
 [data-theme="dark"] .hero-scribble,
@@ -1534,22 +1545,27 @@ body.is-loading .hero-char {
 [data-theme="dark"] .about-scribble,
 [data-theme="dark"] .page-loader__scribble,
 [data-theme="dark"] .thinking-divider__img,
-[data-theme="dark"] .section-separator__img,
-[data-theme="dark"] .lifestyle-thinking__img {
+[data-theme="dark"] .section-separator__img {
   mix-blend-mode: screen;
+  filter: invert(1);
 }
 
-[data-theme="dark"] .hero-art video,
-[data-theme="dark"] .hero-scribble video,
-[data-theme="dark"] .statement-scribble video,
-[data-theme="dark"] .about-scribble video,
-[data-theme="dark"] .page-loader__scribble video,
-[data-theme="dark"] .thinking-divider__img,
-[data-theme="dark"] .section-separator__img {
+[data-theme="dark"] .lifestyle-thinking__img {
+  mix-blend-mode: screen;
+  filter: grayscale(1) invert(1);
+}
+
+html:not(.is-safari)[data-theme="dark"] .hero-art,
+html:not(.is-safari)[data-theme="dark"] .hero-scribble,
+html:not(.is-safari)[data-theme="dark"] .statement-scribble,
+html:not(.is-safari)[data-theme="dark"] .about-scribble,
+html:not(.is-safari)[data-theme="dark"] .page-loader__scribble,
+html:not(.is-safari)[data-theme="dark"] .thinking-divider__img,
+html:not(.is-safari)[data-theme="dark"] .section-separator__img {
   filter: invert(1) contrast(1.12);
 }
 
-[data-theme="dark"] .lifestyle-thinking__img {
+html:not(.is-safari)[data-theme="dark"] .lifestyle-thinking__img {
   filter: grayscale(1) invert(1) contrast(1.12);
 }
 
