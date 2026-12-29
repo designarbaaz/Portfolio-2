@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hero Realty: End-to-End UI/UX Redesign | Md Arbaaz</title>
+  <meta name="description" content="Executed end-to-end UI/UX redesign and responsive development for Hero Realty (Hero Homes) to improve usability, user engagement, and overall website performance.">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/portfolio.css?v=2">
+  <link rel="stylesheet" href="styles/case-study.css?v=2">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('arbaaz-theme');
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        if (!window.chrome && /^((?!chrome|crios|android).)*safari/i.test(navigator.userAgent)) {
+          document.documentElement.classList.add('is-safari');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="scripts/design-system.js" defer></script>
+  <script src="scripts/case-study.js?v=2" defer></script>
+</head>
+<body>
+
+  <!-- Shared Minimal Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="site-header__left">
+        <a href="index.html#kajaria-reveal" class="cs-back-link" aria-label="Back to Work">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          <span>Back to Work</span>
+        </a>
+      </div>
+
+      <a href="index.html" class="site-header__brand cs-brand-visible" aria-label="ARBAAZ — Back to Home">
+        <span>ARBAAZ</span>
+      </a>
+
+      <nav class="site-header__nav" aria-label="Case Study Navigation">
+        <a href="index.html#kajaria-reveal" class="nav-link nav-link--desktop">WORK</a>
+        <a href="index.html#about" class="nav-link nav-link--desktop">ABOUT ME</a>
+        <a href="#contact" class="nav-link nav-link--desktop">CONTACT ME</a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu">
+          <svg class="menu-toggle__open" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg class="menu-toggle__close" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Toggle light / dark mode">
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <div class="container mobile-menu__inner">
+        <a href="index.html#kajaria-reveal" class="mobile-menu__link">WORK</a>
+        <a href="index.html#about" class="mobile-menu__link">ABOUT ME</a>
+        <a href="#contact" class="mobile-menu__link">CONTACT ME</a>
+        <button type="button" class="mobile-menu__email" data-copy-email="Designarbaaz@gmail.com">DESIGNARBAAZ@GMAIL.COM</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 01. Hero & Project Metadata -->
+    <section class="cs-band-canvas cs-hero" aria-labelledby="cs-title">
+      <div class="cs-container-split">
+        <span class="cs-eyebrow">
+          <span>Case Study · Real Estate Platform Redesign</span>
+        </span>
+
+        <h1 id="cs-title" class="cs-hero__title">Hero Realty</h1>
+
+        <p class="cs-hero__subtitle">
+          Executed end-to-end UI/UX redesign and responsive development to improve usability, user engagement, and overall website performance.
+        </p>
+
+        <div class="cs-hero-cta-row">
+          <a href="https://www.herohomes.in/" class="btn btn--primary btn--hero-cta" target="_blank" rel="noopener">
+            <span>View Live Site</span>
+            <img src="assets/io/light_right.svg" width="18" height="18" alt="" aria-hidden="true" class="io-icon io-icon--hero">
+          </a>
+        </div>
+
+        <dl class="cs-meta-strip">
+          <div>
+            <dt class="cs-meta-item__label">Client</dt>
+            <dd class="cs-meta-item__value">Hero Realty</dd>
+          </div>
+          <div>
+            <dt class="cs-meta-item__label">Role</dt>
+            <dd class="cs-meta-item__value">End to End Redesign</dd>
+          </div>
+          <div>
+            <dt class="cs-meta-item__label">Service</dt>
+            <dd class="cs-meta-item__value">Design &amp; Development</dd>
+          </div>
+          <div>
+            <dt class="cs-meta-item__label">Live Site</dt>
+            <dd class="cs-meta-item__value">herohomes.in</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="cs-container-wide cs-gallery-single">
+        <div class="cs-screen-frame" style="padding: 0;">
+          <button
+            type="button"
+            class="cs-media-frame cs-media-frame--zoom"
+            data-zoom-src="Files/Hero-Homes/hero.png"
+            data-zoom-alt="Hero Realty redesigned website showcase"
+            data-zoom-caption="Hero Realty — End-to-End UI/UX Redesign Showcase">
+            <img
+              src="Files/Hero-Homes/hero.png"
+              width="1599"
+              height="1087"
+              alt="Hero Realty redesigned website showcase"
+              decoding="async">
+          </button>
+        </div>
+        <div class="cs-media-caption">
+          <span>Hero Realty — Redesigned digital experience</span>
+          <span class="cs-zoom-hint">Click to enlarge</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scannable Quick-Jump Section Index -->
+    <nav class="cs-jump-nav" aria-label="Case study sections">
+      <div class="cs-container-split cs-jump-nav__inner">
+        <a href="#challenge" class="cs-jump-pill"><span>02</span>Challenge</a>
+        <a href="#homepage" class="cs-jump-pill"><span>03</span>Homepage</a>
+        <a href="#navigation-footer" class="cs-jump-pill"><span>04</span>Nav &amp; Footer</a>
+        <a href="#properties" class="cs-jump-pill"><span>05</span>Properties</a>
+        <a href="#contact-enquiries" class="cs-jump-pill"><span>06</span>Enquiries</a>
+        <a href="#usability" class="cs-jump-pill"><span>07</span>Usability</a>
+        <a href="#additional-features" class="cs-jump-pill"><span>08</span>Features</a>
+      </div>
+    </nav>
+
+    <!-- 02. Challenge -->
+    <section id="challenge" class="cs-band-paper cs-section" aria-label="Challenge">
+      <div class="cs-container-split">
+        <div class="cs-audit-header">
+          <span class="cs-eyebrow">
+            <span class="cs-eyebrow__num">02</span>
+            <span>Overview</span>
+          </span>
+          <h2 class="cs-audit-title">Challenge</h2>
+        </div>
+
+        <p class="cs-hook-copy" style="max-width: 62ch;">
+          Transforming a content-heavy, outdated website into a modern, intuitive experience while preserving brand identity, improving project discoverability, and ensuring seamless responsiveness across all devices.
+        </p>
+
+        <div class="cs-gallery-single">
+          <div class="cs-screen-frame" style="padding: 0;">
+            <button
+              type="button"
+              class="cs-media-frame cs-media-frame--zoom"
+              data-zoom-src="Files/Hero-Homes/challenge.png"
+              data-zoom-alt="Legacy Hero Homes website showing cluttered top bar and social sidebar"
+              data-zoom-caption="Existing Website — Content-heavy navigation and social icons occupying above-the-fold space">
+              <img
+                src="Files/Hero-Homes/challenge.png"
+                width="1523"
+                height="692"
+                alt="Legacy Hero Homes website showing cluttered top bar and social sidebar"
+                loading="lazy"
+                decoding="async">
+            </button>
+          </div>
+          <div class="cs-media-caption">
+            <span>Existing experience baseline before redesign</span>
+            <span class="cs-zoom-hint">Click to enlarge</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Homepage -->
+    <section id="homepage" class="cs-band-canvas cs-section" aria-labelledby="homepage-title">
+      <div class="cs-container-split">
+        <div class="cs-audit-header">
+          <span class="cs-eyebrow">
+            <span class="cs-eyebrow__num">03</span>
+            <span>Audit &amp; Fix</span>
+          </span>
+          <h2 id="homepage-title" class="cs-audit-title">Homepage</h2>
+        </div>
+
+        <div class="cs-compare-cols">
+          <div>
+            <div class="cs-compare-col__label">Existing Experience</div>
+            <ul class="cs-clean-list">
+              <li>The homepage lacked a strong brand introduction.</li>
+              <li>New projects were not prominently showcased.</li>
+              <li>Testimonials and resources were missing.</li>
+              <li>Social media icons occupied valuable above-the-fold space.</li>
+            </ul>
+          </div>
+
+          <div class="cs-compare-col--after">
+            <div class="cs-compare-col__label">Design Intervention</div>
+            <ul class="cs-clean-list">
+              <li>Positioned the homepage as a central discovery hub.</li>
+              <li>Highlighted featured projects with stronger visual hierarchy.</li>
+              <li>Added trust-building sections such as testimonials and resources.</li>
+              <li>Introduced clear CTAs to improve navigation and conversions.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cs-gallery-single">
+          <div class="cs-screen-frame">
+            <button
+              type="button"
+              class="cs-media-frame cs-media-frame--zoom"
+              data-zoom-src="Files/Hero-Homes/homepage.png"
+              data-zoom-alt="Hero Realty redesigned homepage full layout"
+              data-zoom-caption="Homepage — Discovery hub, featured projects, brand pillars, testimonials, and resources">
+              <img
+                src="Files/Hero-Homes/homepage.png"
+                width="1600"
+                height="1200"
+                alt="Hero Realty redesigned homepage full layout"
+                loading="lazy"
+                decoding="async">
+            </button>
+          </div>
+          <div class="cs-media-caption">
+            <span>Redesigned homepage — central discovery hub &amp; trust sections</span>
+            <span class="cs-zoom-hint">Click to enlarge</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Navigation & Footer -->
+    <section id="navigation-footer" class="cs-band-paper cs-section" aria-labelledby="nav-footer-title" data-screen-switcher>
+      <div class="cs-container-split">
+        <div class="cs-audit-header">
+          <span class="cs-eyebrow">
+            <span class="cs-eyebrow__num">04</span>
+            <span>Audit &amp; Fix</span>
+          </span>
+          <h2 id="nav-footer-title" class="cs-audit-title">Navigation &amp; Footer</h2>
+        </div>
+
+        <div class="cs-compare-cols">
+          <div>
+            <div class="cs-compare-col__label">Existing Experience</div>
+            <ul class="cs-clean-list">
+              <li>Users had to go through multiple clicks to reach key pages.</li>
+              <li>Some locations were nested up to four levels deep.</li>
+              <li>Navigation hierarchy was difficult to understand at a glance.</li>
+            </ul>
+          </div>
+
+          <div class="cs-compare-col--after">
+            <div class="cs-compare-col__label">Design Intervention</div>
+            <ul class="cs-clean-list">
+              <li>Simplified the navigation structure to reduce user effort.</li>
+              <li>Introduced clearer menu labels and logical page grouping.</li>
+              <li>Improved footer organization to surface important links.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cs-screen-toolbar">
+          <div class="cs-segmented" role="group" aria-label="Navigation & Footer screens">
+            <button type="button" class="cs-seg-btn is-active" data-screen-tab="nav-main" aria-pressed="true">Navigation &amp; Menu</button>
+            <button type="button" class="cs-seg-btn" data-screen-tab="nav-footer" aria-pressed="false">Reorganized Footer</button>
+          </div>
+          <span class="cs-zoom-hint">Click screen to enlarge</span>
+        </div>
+
+        <div data-screen-panel="nav-main">
+          <div class="cs-screen-frame">
+            <button
+              type="button"
+              class="cs-media-frame cs-media-frame--zoom"
+              data-zoom-src="Files/Hero-Homes/nav-footer-1.png"
+              data-zoom-alt="Hero Realty simplified navigation dropdown and slide-out menu"
+              data-zoom-caption="Navigation — Residential/Plots quick selector & grouped slide-out menu">
+              <img
+                src="Files/Hero-Homes/nav-footer-1.png"
+                width="1600"
+                height="1200"
+                alt="Hero Realty simplified navigation dropdown and slide-out menu"
+                loading="lazy"
+                decoding="async">
+            </button>
+          </div>
+          <div class="cs-media-caption">
+            <span>Simplified navigation dropdown &amp; grouped menu drawer</span>
+          </div>
+        </div>
+
+        <div data-screen-panel="nav-footer" hidden>
+          <div class="cs-screen-frame">
+            <button
+              type="button"
+              class="cs-media-frame cs-media-frame--zoom"
+              data-zoom-src="Files/Hero-Homes/nav-footer-2.png"
+              data-zoom-alt="Hero Realty reorganized multi-column footer"
+              data-zoom-caption="Footer — Clear grouping for Projects, About Us, Resources, and Others">
+              <img
+                src="Files/Hero-Homes/nav-footer-2.png"
+                width="1600"
+                height="1200"
+                alt="Hero Realty reorganized multi-column footer"
+                loading="lazy"
+                decoding="async">
+            </button>
+          </div>
+          <div class="cs-media-caption">
+            <span>Reorganized footer surfacing key links &amp; contact channels</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Properties Page -->
+    <section id="properties" class="cs-band-canvas cs-section" aria-labelledby="properties-title" data-screen-switcher>
+      <div class="cs-container-split">
+        <div class="cs-audit-header">
+          <span class="cs-eyebrow">
+            <span class="cs-eyebrow__num">05</span>
+            <span>Audit &amp; Fix</span>
+          </span>
+          <h2 id="properties-title" class="cs-audit-title">Properties Page</h2>
+        </div>
+
+        <div class="cs-compare-cols">
+          <div>
+            <div class="cs-compare-col__label">Existing Experience</div>
+            <ul class="cs-clean-list">
+              <li>Property listings redirected users to separate websites.</li>
+              <li>Basic project information was not immediately visible.</li>
+              <li>Apartments and plots were difficult to differentiate.</li>
+              <li>Different enquiry forms created an inconsistent experience.</li>
+            </ul>
+          </div>
+
+          <div class="cs-compare-col--after">
+            <div class="cs-compare-col__label">Design Intervention</div>
+            <ul class="cs-clean-list">
+              <li>Consolidated the browsing experience within a unified interface.</li>
+              <li>Introduced filters and clear property categorization.</li>
+              <li>Improved content hierarchy and project imagery.</li>
+              <li>Standardized enquiry forms across all projects.</li>
+              <li>Added breadcrumbs and in-page navigation.</li>
+              <li>Gated blueprint downloads through an enquiry form to support lead generation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cs-screen-toolbar">
+          <div class="cs-segmented" role="group" aria-label="Properties Page screens">
+            <button type="button" class="cs-seg-btn is-active" data-screen-tab="prop-list" aria-pressed="true">Unified Listing</button>
+            <button type="button" class="cs-seg-btn" data-screen-tab="prop-detail" aria-pressed="false">Project Detail &amp; Blueprint</button>
+          </div>
+          <span class="cs-zoom-hint">Click screen to enlarge</span>
+        </div>
+
+        <div data-screen-panel="prop-list">
+          <div class="cs-screen-frame">
+            <button
+              type="button"
+              class="cs-media-frame cs-media-frame--zoom"
+              data-zoom-src="Files/Hero-Homes/properties-1.png"
+              data-zoom-alt="Hero Realty unified properties listing with filters"
+              data-zoom-caption="Properties Page — Unified listing with Project Type, Unit Size, and Location filters">
+              <img
+                src="Files/Hero-Homes/properties-1.png"
+                width="1600"
+                height="1200"
+                alt="Hero Realty unified properties listing with filters"
+                loading="lazy"
+                decoding="async">
+            </button>
+          </div>
+          <div class="cs-media-caption">
+            <span>Unified listing page with filters &amp; clear categorization</span>
+          </div>
+        </div>
+
+        <div data-screen-panel="prop-detail" hidden>
+          <div class="cs-screen-frame">
+            <button
+              type="button"
+              class="cs-media-frame cs-media-frame--zoom"
+              data-zoom-src="Files/Hero-Homes/properties-2.png"
+              data-zoom-alt="Hero Realty project detail page with in-page nav, gallery, and gated blueprint download"
+              data-zoom-caption="Project Detail — Breadcrumbs, in-page navigation, amenities, gated blueprint, and enquiry form">
+              <img
+                src="Files/Hero-Homes/properties-2.png"
+                width="1600"
+                height="1200"
+                alt="Hero Realty project detail page with in-page nav, gallery, and gated blueprint download"
+                loading="lazy"
+                decoding="async">
+            </button>
+          </div>
+          <div class="cs-media-caption">
+            <span>Project detail layout with breadcrumbs, amenities &amp; gated blueprint</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Contact & Enquiries -->
+    <section id="contact-enquiries" class="cs-band-paper cs-section" aria-labelledby="enquiries-title" data-screen-switcher>
+      <div class="cs-container-split">
+        <div class="cs-audit-header">
+          <span class="cs-eyebrow">
+            <span class="cs-eyebrow__num">06</span>
+            <span>Audit &amp; Fix</span>
+          </span>
+          <h2 id="enquiries-title" class="cs-audit-title">Contact &amp; Enquiries</h2>
+        </div>
+
+        <div class="cs-compare-cols">
+          <div>
+            <div class="cs-compare-col__label">Existing Experience</div>
+            <ul class="cs-clean-list">
+              <li>Contact options were difficult to locate.</li>
+              <li>Enquiries relied on generic pop-up forms.</li>
+              <li>FAQs were unavailable.</li>
+              <li>Office information was not easily accessible.</li>
+            </ul>
+          </div>
+
+          <div class="cs-compare-col--after">
+            <div class="cs-compare-col__label">Design Intervention</div>
+            <ul class="cs-clean-list">
+              <li>Added persistent "Enquire Now" CTAs in the navigation.</li>
+              <li>Standardized enquiry forms across project pages.</li>
+              <li>Introduced an FAQ section to answer common questions.</li>
+              <li>Made office locations and contact details more visible.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cs-screen-toolbar">
+          <div class="cs-segmented" role="group" aria-label="Contact & Enquiries screens">
+            <button type="button" class="cs-seg-btn is-active" data-screen-tab="contact-form" aria-pressed="true">Enquire Now &amp; Form</button>
+            <button type="button" class="cs-seg-btn" data-screen-tab="contact-faq" aria-pressed="false">Locations &amp; FAQs</button>
+          </div>
+          <span class="cs-zoom-hint">Click screen to enlarge</span>
+        </div>
+
+        <div data-screen-panel="contact-form">
+          <div class="cs-screen-frame">
+            <button
+              type="button"
+              class="cs-media-frame cs-media-frame--zoom"
+              data-zoom-src="Files/Hero-Homes/contact-1.png"
+              data-zoom-alt="Hero Realty persistent Enquire Now CTA and standardized contact form"
+              data-zoom-caption="Contact & Enquiries — Persistent navigation callback menu & Get In Touch form">
+              <img
+                src="Files/Hero-Homes/contact-1.png"
+                width="1600"
+                height="1200"
+                alt="Hero Realty persistent Enquire Now CTA and standardized contact form"
+                loading="lazy"
+                decoding="async">
+            </button>
+          </div>
+          <div class="cs-media-caption">
+            <span>Persistent Enquire Now CTA &amp; standardized enquiry form</span>
+          </div>
+        </div>
+
+        <div data-screen-panel="contact-faq" hidden>
+          <div class="cs-screen-frame">
+            <button
+              type="button"
+              class="cs-media-frame cs-media-frame--zoom"
+              data-zoom-src="Files/Hero-Homes/contact-2.png"
+              data-zoom-alt="Hero Realty office locations directory and FAQ accordion"
+              data-zoom-caption="Locations & FAQs — Visible office cards and categorized FAQ support">
+              <img
+                src="Files/Hero-Homes/contact-2.png"
+                width="1600"
+                height="1200"
+                alt="Hero Realty office locations directory and FAQ accordion"
+                loading="lazy"
+                decoding="async">
+            </button>
+          </div>
+          <div class="cs-media-caption">
+            <span>Office locations directory &amp; categorized FAQ accordion</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. Usability -->
+    <section id="usability" class="cs-band-canvas cs-section" aria-labelledby="usability-title">
+      <div class="cs-container-split">
+        <div class="cs-audit-header">
+          <span class="cs-eyebrow">
+            <span class="cs-eyebrow__num">07</span>
+            <span>Architecture</span>
+          </span>
+          <h2 id="usability-title" class="cs-audit-title">Usability</h2>
+        </div>
+
+        <div>
+          <div class="cs-compare-col__label">Existing Experience</div>
+          <ul class="cs-clean-list" style="max-width: 68ch;">
+            <li>Information architecture made project discovery time-consuming.</li>
+            <li>Users encountered multiple decision points before finding relevant information.</li>
+            <li>Navigation increased cognitive load.</li>
+          </ul>
+        </div>
+
+        <div class="cs-usability-strip">
+          <div class="cs-usability-card">
+            <div class="cs-usability-card__num">01</div>
+            <p>Reorganized content into clearer categories.</p>
+          </div>
+          <div class="cs-usability-card">
+            <div class="cs-usability-card__num">02</div>
+            <p>Surfaced featured projects earlier in the journey.</p>
+          </div>
+          <div class="cs-usability-card">
+            <div class="cs-usability-card__num">03</div>
+            <p>Added contextual CTAs throughout the website.</p>
+          </div>
+          <div class="cs-usability-card">
+            <div class="cs-usability-card__num">04</div>
+            <p>Reduced friction by simplifying navigation paths.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. Additional Features -->
+    <section id="additional-features" class="cs-band-paper cs-section" aria-labelledby="features-title" data-screen-switcher>
+      <div class="cs-container-split">
+        <div class="cs-audit-header">
+          <span class="cs-eyebrow">
+            <span class="cs-eyebrow__num">08</span>
+            <span>Buyer Support</span>
+          </span>
+          <h2 id="features-title" class="cs-audit-title">Additional Features</h2>
+        </div>
+
+        <div class="cs-compare-cols">
+          <div>
+            <div class="cs-compare-col__label">Existing Experience</div>
+            <ul class="cs-clean-list">
+              <li>The website provided limited support beyond project listings.</li>
+              <li>Users had to leave the website for additional information.</li>
+            </ul>
+          </div>
+
+          <div class="cs-compare-col--after">
+            <div class="cs-compare-col__label">Design Intervention</div>
+            <ul class="cs-clean-list">
+              <li>Added an EMI Calculator to support financial planning.</li>
+              <li>Introduced an NRI Guide for international buyers.</li>
+              <li>Included video testimonials to build credibility.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cs-screen-toolbar">
+          <div class="cs-segmented" role="group" aria-label="Additional Features screens">
+            <button type="button" class="cs-seg-btn is-active" data-screen-tab="feat-guide" aria-pressed="true">EMI Calculator &amp; NRI Guide</button>
+            <button type="button" class="cs-seg-btn" data-screen-tab="feat-stories" aria-pressed="false">Video Testimonials</button>
+          </div>
+          <span class="cs-zoom-hint">Click screen to enlarge</span>
+        </div>
+
+        <div data-screen-panel="feat-guide">
+          <div class="cs-screen-frame">
+            <button
+              type="button"
+              class="cs-media-frame cs-media-frame--zoom"
+              data-zoom-src="Files/Hero-Homes/features-1.png"
+              data-zoom-alt="Hero Realty EMI Calculator and NRI Guide buyer support pages"
+              data-zoom-caption="Additional Features — EMI Calculator & dedicated NRI Guide">
+              <img
+                src="Files/Hero-Homes/features-1.png"
+                width="1600"
+                height="1200"
+                alt="Hero Realty EMI Calculator and NRI Guide buyer support pages"
+                loading="lazy"
+                decoding="async">
+            </button>
+          </div>
+          <div class="cs-media-caption">
+            <span>EMI Calculator &amp; dedicated NRI Guide</span>
+          </div>
+        </div>
+
+        <div data-screen-panel="feat-stories" hidden>
+          <div class="cs-screen-frame">
+            <button
+              type="button"
+              class="cs-media-frame cs-media-frame--zoom"
+              data-zoom-src="Files/Hero-Homes/features-2.png"
+              data-zoom-alt="Hero Realty Voices of Our Community video testimonials section"
+              data-zoom-caption="Additional Features — Video testimonials from residents and channel partners">
+              <img
+                src="Files/Hero-Homes/features-2.png"
+                width="1600"
+                height="1200"
+                alt="Hero Realty Voices of Our Community video testimonials section"
+                loading="lazy"
+                decoding="async">
+            </button>
+          </div>
+          <div class="cs-media-caption">
+            <span>Voices of Our Community — video testimonials</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09. Closing Walkthrough CTA & Previous Case Study -->
+    <section class="cs-walkthrough" aria-labelledby="walkthrough-title" style="background-color: var(--surface-canvas);">
+      <div class="cs-container-split">
+        <div class="cs-walkthrough__eyebrow">Open for Senior UX &amp; Product Design Roles</div>
+        <h2 id="walkthrough-title" class="cs-walkthrough__title">Interested in the full walkthrough?</h2>
+        <p class="cs-walkthrough__desc">
+          I’d love to walk you through the end-to-end redesign, responsive templates, and component handoff in a 15-minute call.
+        </p>
+        <div class="cs-walkthrough__actions">
+          <a href="mailto:Designarbaaz@gmail.com?subject=Hero%20Realty%20Case%20Study%20Walkthrough" class="btn btn--primary btn--hero-cta">
+            <span>Schedule a 15-Min Walkthrough</span>
+            <img src="assets/io/light_right.svg" width="18" height="18" alt="" aria-hidden="true" class="io-icon io-icon--hero">
+          </a>
+          <a href="kajaria.html" class="cs-walkthrough__ghost">Previous: Kajaria Ceramics</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Full-Viewport Poster Footer (Matching Homepage) -->
+  <footer id="contact" class="poster-footer">
+    <div class="poster-footer__wrap">
+      <div class="poster-footer__main">
+        <!-- Eyebrow -->
+        <div class="poster-footer__head">
+          <span class="poster-footer__eyebrow">CONTACT ME</span>
+        </div>
+
+        <!-- Monumental Center Headline -->
+        <h2 class="poster-footer__wordmark">LET'S BUILD<br>EFFORTLESS UX</h2>
+
+        <!-- Description Copy -->
+        <div class="poster-footer__copy">
+          <p class="poster-footer__desc">
+            Always up for a good conversation — whether it's a sharp product idea, a tricky UX puzzle, or just trading design notes.
+          </p>
+        </div>
+
+        <!-- Big Direct Email (mailto) + Solid Coral Rounded CTA -->
+        <div class="poster-footer__direct">
+          <a href="mailto:Designarbaaz@gmail.com" class="poster-footer__email-big">Designarbaaz@gmail.com</a>
+          <a href="#contact" class="btn btn--primary btn--hero-cta poster-footer__msg-btn" data-form-pending target="_blank" rel="noopener">
+            <span>SEND A MESSAGE</span>
+            <img src="assets/io/light_right.svg" width="18" height="18" alt="" aria-hidden="true" class="io-icon io-icon--hero poster-footer__msg-arrow">
+          </a>
+        </div>
+
+        <!-- Draggable Lightweight Physics CTA Pills -->
+        <div id="pill-arena" class="pill-arena" aria-label="Interactive links — drag and toss or click to open">
+          <a href="https://www.linkedin.com/in/designarbaaz/" class="footer-pill" data-pill draggable="false" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.behance.net/Designarbaaz" class="footer-pill" data-pill draggable="false" target="_blank" rel="noopener">Behance</a>
+          <button type="button" class="footer-pill" data-pill data-copy-email="Designarbaaz@gmail.com">Email</button>
+          <a href="Files/Md%20Arbaz%20-%20CV2026.pdf" class="footer-pill" data-pill draggable="false" target="_blank" rel="noopener">Download CV</a>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="poster-footer__bottom poster-footer__bottom--simple">
+        <div class="poster-bottom__center">
+          <span>© 2026 Md Arbaaz · New Delhi · India</span>
+          <span>Designed with intent. Vibe-coded with Antigravity.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Click-to-Enlarge Lightbox -->
+  <div id="cs-lightbox" class="cs-lightbox" role="dialog" aria-modal="true" aria-label="Full-size screen preview" hidden>
+    <div class="cs-lightbox__bar">
+      <span class="cs-lightbox__caption" data-lightbox-caption></span>
+      <button type="button" class="cs-lightbox__close" data-lightbox-close aria-label="Close full-size preview">Close</button>
+    </div>
+    <div class="cs-lightbox__stage" data-lightbox-stage>
+      <img src="" alt="" class="cs-lightbox__img" data-lightbox-img>
+    </div>
+  </div>
+
+  <div id="ds-toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -73,6 +73,35 @@
     selectTab('iter-3');
   }
 
+  /* --- 2b. Reusable Multi-Screen Tab Switchers (Hero Homes Audit Sections) --- */
+  function initScreenSwitchers() {
+    var groups = document.querySelectorAll('[data-screen-switcher]');
+    groups.forEach(function (group) {
+      var tabs = group.querySelectorAll('[data-screen-tab]');
+      var panels = group.querySelectorAll('[data-screen-panel]');
+      if (!tabs.length || !panels.length) return;
+
+      function selectScreen(id) {
+        tabs.forEach(function (tab) {
+          var active = tab.getAttribute('data-screen-tab') === id;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        panels.forEach(function (panel) {
+          panel.hidden = panel.getAttribute('data-screen-panel') !== id;
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          selectScreen(tab.getAttribute('data-screen-tab'));
+        });
+      });
+
+      selectScreen(tabs[0].getAttribute('data-screen-tab'));
+    });
+  }
+
   /* --- 3. Lightbox Modal for Annotated Screenshots --- */
   function initLightbox() {
     var box = document.getElementById('cs-lightbox');
@@ -123,6 +152,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     initDecisionCompare();
     initIterationTabs();
+    initScreenSwitchers();
     initLightbox();
   });
 })();
